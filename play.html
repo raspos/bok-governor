@@ -4140,10 +4140,10 @@ function viewCountHtml(){
  return '<span class="footer-views">· 조회수 <strong class="view-count-val">'+(cachedViewCount??'–')+'</strong>회</span>';
 }
 function siteFooter(){
- return '<footer class="site-footer"><p>© <a href="https://raspos.github.io/databrew/" target="_blank" rel="noopener noreferrer">databrew</a>. All rights reserved. '+viewCountHtml()+'</p></footer>';
+ return '<footer class="site-footer"><p>© <a href="https://databrew.co.kr/" target="_blank" rel="noopener noreferrer">databrew</a>. All rights reserved. '+viewCountHtml()+'</p></footer>';
 }
 function titleScreen(){
- return '<section class="title-scene"><div class="title-copy"><p class="eyebrow">2027 · 통화정책 전략 시뮬레이션</p><h1 class="title-wordmark"><span class="title-korean" aria-label="한은 총재"><span>한은</span> <span>총재</span></span><small lang="en">Governor of the Bank of Korea</small></h1><p>금리는 당신이 결정한다.<br>그 대가는 경제가 치른다.</p><div class="title-actions">'+button('new-term','새 게임')+(savedTerm?button('resume-term','이어하기',false):'')+'<button class="secondary" data-view="model">게임 방법</button>'+button('settings','설정',false)+'</div><footer class="title-footer"><p>© <a href="https://raspos.github.io/databrew/" target="_blank" rel="noopener noreferrer">databrew</a>. All rights reserved. '+viewCountHtml()+'</p></footer></div></section>';
+ return '<section class="title-scene"><div class="title-copy"><p class="eyebrow">2027 · 통화정책 전략 시뮬레이션</p><h1 class="title-wordmark"><span class="title-korean" aria-label="한은 총재"><span>한은</span> <span>총재</span></span><small lang="en">Governor of the Bank of Korea</small></h1><p>금리는 당신이 결정한다.<br>그 대가는 경제가 치른다.</p><div class="title-actions">'+button('new-term','새 게임')+(savedTerm?button('resume-term','이어하기',false):'')+'<button class="secondary" data-view="model">게임 방법</button>'+button('settings','설정',false)+'</div><footer class="title-footer"><p>© <a href="https://databrew.co.kr/" target="_blank" rel="noopener noreferrer">databrew</a>. All rights reserved. '+viewCountHtml()+'</p></footer></div></section>';
 }
 function render(focusMain=false){
  const scenes={setup:setupScreen,scenario:scenarioScreen,inaugural:inauguralScreen,office,crisis:crisisScreen,government:governmentScreen,meeting,review:reviewScreen,dots:dotsEntry,press:pressScreen,result,newspaper:newspaperScreen,end:ending};
