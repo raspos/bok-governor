@@ -2,7 +2,6 @@ import {clamp} from './economy.mjs';
 import {dates} from './schedule.mjs';
 
 export const watchOutcomes=['raise','hold','cut'];
-const movesByOutcome={raise:.25,hold:0,cut:-.25};
 const watchNames={raise:'인상',hold:'동결',cut:'인하'};
 const pressureSign={war:.14,oil:.18,tariffs:-.14,finance:-.38,ai:-.22,fed:.26,chips:.12,fiscal:.20};
 const dayMs=86400000;
@@ -48,10 +47,17 @@ export function forecastWatch(input){
  const logits=[input.rate<10?directional:-Infinity,.74-uncertainty,input.rate>0?-directional:-Infinity];
  const baseline=roundProbabilities(logits);
  const probabilities=calibrateWatch(baseline,watchCalibration);
- const expected=input.rate+(probabilities.raise-probabilities.cut)*.0025;
+ // Preserve three directional buckets for the chart and Brier score. Under
+ // stronger public pressure, some of each direction's probability moves to
+ // a 50bp step. These are percentages of all outcomes, not extra outcomes.
+ const halfPoint={
+  raise:input.rate<=9.5?Math.round(probabilities.raise*clamp((pressure-1.2)/3,0,1)):0,
+  cut:input.rate>=.5?Math.round(probabilities.cut*clamp((-pressure-1.2)/3,0,1)):0,
+ };
+ const expected=input.rate+(probabilities.raise-probabilities.cut+halfPoint.raise-halfPoint.cut)*.0025;
  const favorite=watchOutcomes.reduce((a,b)=>probabilities[b]>probabilities[a]?b:a,'hold');
  const index=scale=>Math.round(100/(1+Math.exp(-pressure*scale)));
- return {date:input.date,asOf:input.asOf,span,rate:input.rate,expected,probabilities,baseline,favorite,
+ return {date:input.date,asOf:input.asOf,span,rate:input.rate,expected,probabilities,halfPoint,baseline,favorite,
  pressure7:index(.65),pressure30:index(1),factors:factors.sort((a,b)=>Math.abs(b.value)-Math.abs(a.value)).slice(0,3)};
 }
 export function currentWatch(game,visibleIncidents=[]){

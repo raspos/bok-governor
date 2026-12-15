@@ -19,16 +19,21 @@ test('game terminology distinguishes model points from percent rates',()=>{
 test('target uses the same month boundary and precise units as the economic model',()=>{
  const g={...start(1),phase:'meeting'};
  const selected=chooseGoal(g,'inflation');
- assert.equal(selected.context.goal.limit,2.6);
+ assert.equal(selected.context.goal.limit,2.75);
  assert.equal(selected.context.goal.from,2.8);
  assert.equal(selected.context.goal.months,1);
  assert.deepEqual(goalPeriod(1,{...initial,month:1}),{months:2,end:3,label:'다음 금통위 전'});
  assert.deepEqual(goalPeriod(7,{...initial,month:10}),{months:2,end:12,label:'2027년 말'});
- assert.equal(goalMet(selected.context.goal,2.604),true);
- assert.equal(goalMet(selected.context.goal,2.606),false);
- assert.equal(goalOptions({...initial,inflation:1.6})[0].min,1.8);
+ assert.equal(goalMet(selected.context.goal,2.754),true);
+ assert.equal(goalMet(selected.context.goal,2.756),false);
+ assert.equal(goalOptions({...initial,inflation:1.6})[0].min,1.65);
+ assert.equal(goalOptions({...initial,inflation:1.79},2)[0].min,1.8);
+ assert.equal(goalOptions({...initial,inflation:2.21},2)[0].limit,2.2);
+ assert.equal(goalOptions(initial,2)[0].limit,2.7);
  const drafts=goalForecast(g.state,1);
- assert.equal(drafts[2].center.growth,project(initial,3.25,[calm]).at(-1).growth);
+ assert.deepEqual(drafts.map(d=>d.rate),[2.5,2.75,3,3.25,3.5]);
+ for(const d of drafts)assert.deepEqual(d.center,project(initial,d.rate,[calm]).at(-1));
+ assert.deepEqual(goalForecast({...initial,rate:0},1).map(d=>d.rate),[0,.25,.5]);
  assert.ok(drafts[2].range.inflation[0]<drafts[2].center.inflation);
  assert.ok(drafts[2].range.inflation[1]>drafts[2].center.inflation);
  assert.match(goalDifficulty({...selected.context.goal,limit:-3},drafts),/모두 목표 범위 밖/);

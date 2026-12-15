@@ -21,12 +21,19 @@ test('calibration preserves structural zeros and announcement effects can revers
 });
 
 test('BOK WATCH probabilities sum to 100 and published expected rate matches the move weights',()=>{
- for(const rate of [0,2.5,3,10])for(const inflation of [0,2,5]){
+ for(const rate of [0,.25,.5,2.5,3,9.5,9.75,10])for(const inflation of [0,2,5]){
  const input=publicWatchSnapshot({...initial,rate,inflation},null,null,'2027-01-14');
  const f=forecastWatch(input);
  const p=f.probabilities;
  assert.equal(p.raise+p.hold+p.cut,100);
- assert.equal(f.expected,rate+(p.raise-p.cut)*.0025);
+ const half=f.halfPoint;
+ assert.ok(half.raise>=0&&half.raise<=p.raise);
+ assert.ok(half.cut>=0&&half.cut<=p.cut);
+ const quarterRaise=p.raise-half.raise,quarterCut=p.cut-half.cut;
+ assert.equal(f.expected,rate+(quarterRaise-quarterCut+2*(half.raise-half.cut))*.0025);
+ assert.ok(f.expected>=0&&f.expected<=10);
+ if(rate<.5)assert.equal(half.cut,0);
+ if(rate>9.5)assert.equal(half.raise,0);
  if(rate===0)assert.equal(p.cut,0);
  if(rate===10)assert.equal(p.raise,0);
  }

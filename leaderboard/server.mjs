@@ -3,6 +3,7 @@ import {createHash} from 'node:crypto';
 import {DatabaseSync} from 'node:sqlite';
 import {pathToFileURL} from 'node:url';
 import {replayDay} from './replay.mjs';
+import {modelRevision} from '../dist/economy.mjs';
 
 const site='https://governor.databrew.co.kr';
 const route='/v1/daily';
@@ -53,7 +54,7 @@ export function rankingServer({file,now=Date.now}){
    res.end(status===204?'':JSON.stringify(data));
   };
   try{
-   if(req.url==='/health'&&req.method==='GET')return send(200,{ok:true});
+   if(req.url==='/health'&&req.method==='GET')return send(200,{ok:true,model:modelRevision});
    if(req.url!==route)return send(404);
    if(req.headers.origin!==site)return send(403);
    res.setHeader('Access-Control-Allow-Origin',site);
@@ -77,7 +78,8 @@ export function rankingServer({file,now=Date.now}){
    }
    let data;
    try{data=JSON.parse(Buffer.concat(chunks).toString('utf8'));}catch{return send(400);}
-   if(!data||data.consent!==true||Object.keys(data).length!==4||
+   if(data?.model!==modelRevision)return send(412);
+   if(data.consent!==true||Object.keys(data).length!==5||
     typeof data.id!=='string'||!/^[a-f0-9]{32}$/.test(data.id)||!Array.isArray(data.actions))return send(400);
    refresh();
    if(data.day!==day)return send(409);

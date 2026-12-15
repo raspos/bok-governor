@@ -595,3 +595,30 @@ body #databrew-analytics-preferences{background:#101e30fa;color:#f3ebdc;border-c
 body #databrew-analytics-preferences a{color:#ffda99}
 body #databrew-analytics-preferences button{background:#1b2f44;color:#ffe4b4;border-color:#907c5a;flex:1;font:550 14px/1.3 var(--type-ui);border-radius:6px}
 @media(max-width:560px){body #databrew-analytics-preferences .db-analytics-actions{display:grid;grid-template-columns:1fr 1fr}body #databrew-analytics-preferences button:last-child{grid-column:1/-1}}
+
+/* Five policy choices, with the same ordering in the preview and vote. */
+#main .council-scene .decision-desk .rate-choice .choice,
+.ballot-scene .ballot-summary{grid-template-columns:repeat(var(--choices,5),minmax(0,1fr))}
+#main .council-scene .decision-desk .rate-choice .choice{gap:clamp(4px,1vw,10px)}
+#main .rate-choice .choice label{position:relative;min-width:0;white-space:nowrap;line-height:1.4}
+#main .rate-choice .choice label:focus-within{outline:2px solid #ffdd98;outline-offset:1px}
+#main .rate-choice label small{font-weight:500;color:#cdd8e7;font-size:14px}
+#main .rate-choice label:has(:checked) small{color:#f4d293}
+.council-scene .projection-table{font-variant-numeric:tabular-nums}
+.council-scene .projection-table th:first-child{width:19%}
+.ballot-roll .ballot-shift{text-align:right;line-height:1.35}
+.ballot-roll .ballot-shift small{color:#edc78d;font-size:.88em}
+@media(max-width:420px){.ballot-roll .ballot-shift small{display:block}}
+.ballot-scene .ballot-summary span{font-variant-numeric:tabular-nums;letter-spacing:-.035em}
+.council-scene .more-forecast .rate-scenarios-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr))}
+@media(max-width:625px){
+ .ballot-scene .ballot-summary{padding-inline:2%}
+ .ballot-scene .ballot-summary span{font-size:clamp(11px,3.2vw,14px)}
+ #main .council-scene .decision-desk .rate-choice .choice label{padding:9px 0;gap:3px;font-size:13px}
+ #main .rate-choice label strong{font-size:clamp(14px,3.9vw,18px)}
+ #main .rate-choice label small{font-size:clamp(11px,3.1vw,14px);letter-spacing:-.04em}
+ #main .projection-table{font-size:clamp(11px,3.05vw,14px);letter-spacing:-.04em}
+ #main .projection-table td{padding-inline:0;white-space:nowrap}
+ #main .projection-table th:first-child{width:20%}
+ #main .projection-table th{overflow-wrap:normal;word-break:normal}
+}

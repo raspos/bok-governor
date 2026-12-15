@@ -10,6 +10,7 @@ import {activateAbility} from './dist/abilities.mjs';
 import {answerConference,conferenceFor,conferenceChoices} from './dist/press.mjs';
 import {replayDay} from './leaderboard/replay.mjs';
 import {rankingServer} from './leaderboard/server.mjs';
+import {modelRevision} from './dist/economy.mjs';
 
 function play(day,move=0){
  const ch=dailyChallenge(day);
@@ -60,11 +61,14 @@ test('daily rankings verify decisions, reject stale and forged scores, retain on
  const send=body=>fetch(url,{method:'POST',headers,body:JSON.stringify(body)});
  const games=[play(day,-.25),play(day,0),play(day,.25)].sort((a,b)=>careerSummary(a).score-careerSummary(b).score);
  const low=games[0],high=games.at(-1);
- const first={day,id:'f'.repeat(32),consent:true,actions:low.dailyActions};
+ assert.equal(low.dailyModel,modelRevision);
+ const first={model:low.dailyModel,day,id:'f'.repeat(32),consent:true,actions:low.dailyActions};
  const next={...first,actions:high.dailyActions,id:'a'.repeat(32)};
  assert.ok(careerSummary(low).score<careerSummary(high).score);
  assert.equal((await fetch(url)).status,403);
  assert.equal((await fetch(url,{headers,method:'OPTIONS'})).status,204);
+ assert.equal((await send({...first,model:undefined})).status,412);
+ assert.equal((await send({...first,model:modelRevision-1})).status,412);
  assert.equal((await send({...first,consent:false})).status,400);
  assert.equal((await send({...first,score:100})).status,400);
  assert.equal((await send({...first,actions:[]})).status,422);

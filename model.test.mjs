@@ -18,12 +18,15 @@ test('growth, prices, demand and credit respond within the first two months',()=
  assert.ok(higher[1].loan>lower[1].loan);
  assert.ok(higher[1].fx<lower[1].fx);
  for(const month of [1,2]){
- for(const k of ['growth','inflation','consumption','investment','debt']){
+ for(const k of ['growth','consumption','investment','debt']){
  assert.ok(lower[month][k]-higher[month][k]>.03,k+' month '+month);
  }
  }
 
- assert.ok(higher[6].inflation<lower[6].inflation);
+ const spread=month=>lower[month].inflation-higher[month].inflation;
+ assert.ok(spread(1)>0&&spread(1)<.02);
+ assert.ok(spread(1)<spread(2)&&spread(2)<spread(6));
+ assert.ok(spread(6)>.05);
  assert.ok(higher[6].debt<lower[6].debt);
  assert.ok(higher[6].housing<lower[6].housing);
  assert.ok(higher[6].unemployment>lower[6].unemployment);

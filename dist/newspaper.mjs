@@ -1,5 +1,5 @@
 import {dates} from './schedule.mjs';
-import {calm,metrics,project,derivedMacro} from './economy.mjs';
+import {calm,metrics,project,derivedMacro,inflationDelta} from './economy.mjs';
 import {incidents} from './scenarios.mjs';
 import {forecastWatch,publicWatchSnapshot} from './watch.mjs';
 
@@ -11,7 +11,7 @@ export function frontPage(game){
  const events=(r.incidents??[]).filter(e=>incidents[e.id]&&e.start<s.month);
  const names=events.map(e=>incidents[e.id].title);
  const m=k=>s[k]-o[k];
- const priceMove=Number((Number(s.inflation.toFixed(2))-Number(o.inflation.toFixed(2))).toFixed(2));
+ const priceMove=inflationDelta(o.inflation,s.inflation);
  const priceDirection=priceMove===0?'그대로였다':Math.abs(priceMove).toFixed(2)+'%포인트 '+(priceMove>0?'올랐다':'내렸다');
  const priceContext=s.inflation.toFixed(2)==='2.00'?'표시값 기준으로 2% 목표에 도달했다.':'발행일 상승률은 2% 목표를 '+(s.inflation>2?'웃돈다.':'밑돈다.');
  const scored=[
@@ -34,6 +34,7 @@ export function frontPage(game){
  const publicEvent=gov==='minister'?'재정경제부는 현 금리가 경기 회복을 늦춘다는 입장을 공개했다.':gov==='hearing'?'국회 국정감사에서 의결과 전망 근거를 질의했다.':null;
  const watch=next?forecastWatch(publicWatchSnapshot(s,game.market,r,next,events,date)):null;
  const direction=r.rate>o.rate?'인상':r.rate<o.rate?'인하':'동결';
+ const rateDecision=r.rate===o.rate?direction:Math.abs(r.rate-o.rate).toFixed(2)+'%p '+direction;
 
  const consumer=m('consumption');
  const recovering=consumer>.05;
@@ -205,7 +206,7 @@ export function frontPage(game){
  };
  const macroS=derivedMacro(s,o);
  const macroO=derivedMacro(o);
- const secondary=[measure('inflation')+' · 실질 GDP 성장률 전망 '+macroS.gdpForecast.toFixed(1)+'%', '직전 의결 '+r.rate.toFixed(2)+'% '+direction+(names.length?' · '+names[0]:'')];
+ const secondary=[measure('inflation')+' · 실질 GDP 성장률 전망 '+macroS.gdpForecast.toFixed(1)+'%', '직전 의결 '+r.rate.toFixed(2)+'% · '+rateDecision+(names.length?' · '+names[0]:'')];
  const leads={
  stress:'가계와 기업이 돈을 빌리기 어려워질 수 있다는 점이 이번 회의 이후 부각됐다. 기준금리 조정과 자금시장 대응은 영향 범위가 다르다.',
  fx:'달러를 사는 데 드는 원화가 늘었다. 원유 등 달러로 결제하는 품목의 원화 비용이 커질 수 있어 국내 물가에도 부담이다.',
@@ -217,7 +218,7 @@ export function frontPage(game){
  const body=[
   leads[key],
   '전년 동월 대비 물가상승률은 '+o.inflation.toFixed(2)+'%에서 '+s.inflation.toFixed(2)+'%로 '+priceDirection+'. '+priceContext+(key==='inflation'?'':' 이번 1면이 주목한 지표는 '+measure(key)+'이다.'),
-  '직전 금통위는 기준금리를 '+r.rate.toFixed(2)+'%로 '+direction+'했다. '+(r.rate===o.rate?'동결을 선택해 이번 금리안과 동결 경로는 일치한다.':'새 충격이 없다는 가정에서 '+metrics[key][0]+' 모형값은 '+comparisonSentence(policy[key]-held[key],'동결 경로'))+' 실제 관측값은 '+comparisonSentence(s[key]-policy[key],'무충격 경로')+(names.length?' 이 기간 공개된 사건에는 '+names.join(' · ')+'이 포함됐다.':''),
+  '직전 금통위는 기준금리를 '+r.rate.toFixed(2)+'%로 '+rateDecision+'했다. '+(r.rate===o.rate?'동결을 선택해 이번 금리안과 동결 경로는 일치한다.':'새 충격이 없다는 가정에서 '+metrics[key][0]+' 모형값은 '+comparisonSentence(policy[key]-held[key],'동결 경로'))+' 실제 관측값은 '+comparisonSentence(s[key]-policy[key],'무충격 경로')+(names.length?' 이 기간 공개된 사건에는 '+names.join(' · ')+'이 포함됐다.':''),
   '은행 대출금리는 '+o.loan.toFixed(2)+'%에서 '+s.loan.toFixed(2)+'%로 움직였다. 민간소비 증가율은 '+macroO.privateConsumption.toFixed(1)+'%에서 '+macroS.privateConsumption.toFixed(1)+'%로 '+(recovering?'개선됐다.':weakening?'약해졌다.':'큰 변화가 없었다.')+(r.poll?' 게임 속 가상 여론조사의 국민 지지도는 '+r.poll.approval.toFixed(1)+'점이다.':'')+(publicEvent?' '+publicEvent:''),
   ...(inaugural?['신년 기자간담회에서 총재는 '+inaugural.label+'에 중점을 두겠다고 밝혔다. 당시 발언은 “'+inaugural.text+'”였다. 첫 의결 금리는 '+r.rate.toFixed(2)+'%다.']:[]),
   ...(publishedGoal&&r.goalResult?['기자회견에서 공개한 단기 목표는 '+(r.goalResult.met?'달성':'미달')+'했다. 이 평가는 게임의 해당 기간 관측값에 따른 것이다.']:[]),

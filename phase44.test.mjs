@@ -40,10 +40,17 @@ test('replayed economic paths yield distinct angles across the three backgrounds
 });
 test('the front page distinguishes the direction of inflation from distance to target',()=>{
  const cases=newsCases();
- const recovery=cases.recovery.records.at(-1).article;
- const slowdown=cases.stagflation.records.at(-1).article;
+ // Control the two observations independently of changing model calibration.
+ const article=(source,from,to)=>{
+  const g=structuredClone(source);
+  g.records.at(-1).origin.inflation=from;
+  g.state.inflation=to;
+  return frontPage(g);
+ };
+ const recovery=article(cases.recovery,1.67,1.71);
+ const slowdown=article(cases.stagflation,2.80,2.72);
  assert.match(recovery.body.join(' '),/1\.67%에서 1\.71%로 0\.04%포인트 올랐다.*2% 목표를 밑돈다/);
- assert.match(slowdown.body.join(' '),/2\.80%에서 2\.44%로 0\.36%포인트 내렸다.*2% 목표를 웃돈다/);
+ assert.match(slowdown.body.join(' '),/2\.80%에서 2\.72%로 0\.08%포인트 내렸다.*2% 목표를 웃돈다/);
  assert.match(cases.crisis.records.at(-1).article.flash,/신용 경색/);
 });
 test('published terms vary consecutive headlines and use natural comparison sentences',()=>{

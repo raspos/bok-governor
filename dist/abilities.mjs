@@ -1,4 +1,5 @@
 import {calm,project,clamp} from './economy.mjs';
+import {policyMoves} from './goals.mjs';
 
 export const abilities={
  scholar:{name:'경제분석 보고서',options:{prices:'물가 경로와 예상 물가상승률 검증',activity:'경기 하락과 기존 금리 부담 분석'},cost:'보고서 작성에 이번 회의의 개별 설득 기회 한 번을 사용합니다.'},
@@ -26,6 +27,7 @@ export function activateAbility(g,choice){
  const lower=run(s.rate-.25,[calm,calm]),higher=run(s.rate+.25,[calm,calm]);
  action.report={key:choice==='prices'?'inflation':'growth',central:central[choice==='prices'?'inflation':'growth'],
  adverse:downside[choice==='prices'?'inflation':'growth'],lower:lower[choice==='prices'?'inflation':'growth'],higher:higher[choice==='prices'?'inflation':'growth']};
+ action.report.paths=policyMoves.filter(d=>s.rate+d>=0&&s.rate+d<=10).map(move=>({move,value:run(s.rate+move,[calm,calm])[action.report.key]}));
  }
  if(g.background==='politician'){
  action.grounded=choice==='prices'?Math.abs(s.inflation-2)>.25||Math.abs(s.expectations-2)>.25:s.growth<s.capacity-.2||s.loan>4.8;

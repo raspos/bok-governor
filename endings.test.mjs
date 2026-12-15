@@ -41,7 +41,7 @@ function archive(initial={}){
 
 test('each secret ending and all four new medals can be earned through actual decisions',()=>{
  const read=archive();
- const terms=[[2,'standard',-.25],[1,'inflation',0],[2,'stagnation',-.25],[2,'fx',-.25],[1,'debt',0],[2,'chips',-.25]];
+ const terms=[[12,'standard',-.25],[1,'inflation',.5],[2,'stagnation',-.25],[2,'fx',.25],[1,'debt',-.25],[3,'chips',-.25]];
  const seen=new Set();
  for(const args of terms){
   const game=fullTerm(...args);
@@ -70,7 +70,7 @@ test('missing the gate reveals a hint but leaves the hidden title and scene lock
  const scene=careerEnding(game);
  assert.equal(scene.secret,false);
  assert.ok(careerResult(game).includes(scene.hint));
- assert.ok(!careerResult(game).includes(careerEnding(fullTerm(2,'standard',-.25)).title));
+ assert.ok(!careerResult(game).includes(careerEnding(fullTerm(12,'standard',-.25)).title));
  assert.equal(recordCareer(game).ending,scene.id);
  assert.deepEqual(read().endings,[]);
  assert.equal(careerEnding({...game,state:{...game.state,stress:55,growth:0}}).id,'night');
@@ -83,7 +83,7 @@ test('missing the gate reveals a hint but leaves the hidden title and scene lock
 
 test('all six hidden scenes are also reachable with direct decisions',()=>{
  const cases=[
-  ['standard',2,[.25,.25]],['inflation',1,[.25,0,0]],['stagnation',1,[]],
+  ['standard',11,[.25,0,0,0]],['inflation',2,Array(8).fill(.5)],['stagnation',1,[]],
   ['fx',2,[.25,.25]],['debt',1,[.25,0]],['chips',1,[]],
  ];
  for(const [scenario,seed,first] of cases){

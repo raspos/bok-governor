@@ -4,6 +4,7 @@ import {goalForecast,goalMet} from './goals.mjs';
 const num=(n,u='%')=>Number(n).toFixed(2)+u;
 const money=n=>Math.round(n).toLocaleString('ko-KR')+'원';
 const moveWord=n=>n>0?'인상':n<0?'인하':'동결';
+const pressMove=n=>n?num(Math.abs(n),'%p')+' '+moveWord(n):'동결';
 const outlets={decision:'통화정책 출입기자',macro:'경제부 기자',markets:'금융시장 기자',stability:'금융안정 담당 기자',communication:'채권시장 담당 기자',government:'정책부 기자'};
 
 export function openingStatement(record){
@@ -11,10 +12,14 @@ export function openingStatement(record){
  const macro=derivedMacro(s);
  const stats=r.review?('공식 재의에서 기존 안에 '+r.review.support+'명이 찬성했습니다. '+(r.review.president?'대통령 최종 판단은 '+r.review.president+'입니다.':'대체안 결선을 거쳤습니다.')):null;
  const actual=r.runoff??r.votes;
- const votes=['인상','동결','인하'].map((k,i)=>k+' '+actual.filter(x=>x.vote===[.25,0,-.25][i]).length+'표').join(' · ');
+ const votes=[1,0,-1].map(sign=>moveWord(sign)+' '+actual.filter(x=>Math.sign(x.vote)===sign).length+'표').join(' · ');
+ const large=[.5,-.5].flatMap(step=>{
+  const n=actual.filter(x=>x.vote===step).length;
+  return n?[pressMove(step)+' '+n+'표']:[];
+ });
  const adopted=r.change>0?'물가와 금융위험을 우선했습니다. 이자 부담도 살피겠습니다.':r.change<0?'경기와 자금 사정을 우선했습니다. 환율과 부채를 주시하겠습니다.':'물가와 경기 중 어느 쪽 위험이 커지는지 지켜보겠습니다.';
- return {intro:'공보관 · 금리 결정 발표',rate:'기준금리 '+(r.change?num(s.rate)+' → ':'')+num(r.rate)+' '+moveWord(r.change),
- vote:stats??((r.runoff?'결선 표결 · ':'표결 · ')+votes),
+ return {intro:'공보관 · 금리 결정 발표',rate:'기준금리 '+(r.change?num(s.rate)+' → '+num(r.rate)+' ('+pressMove(r.change)+')':num(r.rate)+' 동결'),
+ vote:stats??((r.runoff?'결선 표결 · ':'표결 · ')+votes+(large.length?' (이 중 '+large.join(' · ')+')':'')),
  economy:'소비자물가 상승률 '+num(s.inflation)+', 실질 GDP 성장률 전망 '+num(macro.gdpForecast)+' (직전대비 '+(macro.gdpRevision>=0?'+':'')+num(macro.gdpRevision,'%p')+', GDP갭률 '+num(macro.gdpGap)+')입니다. 원/달러 환율은 '+money(s.fx)+', 미국 기준금리는 '+num(s.fed)+'입니다. 가계신용 증가율은 '+num(s.debt)+', 금융위험은 '+num(s.stress,'/100')+'입니다.',
  reasoning:adopted+' 6개월 물가상승률 전망은 '+r.forecast+'입니다.'};
 }
@@ -28,7 +33,8 @@ function questions(r,records,inaugural){
  const actual=r.change>0?'raise':r.change<0?'cut':'hold';
  const favorite=watch?.favorite;
  const word={raise:'인상',hold:'동결',cut:'인하'};
- if(watch&&favorite!==actual)add('surprise','decision',110,'BOK워치는 '+word[favorite]+' 확률을 '+watch.probabilities[favorite]+'%로 봤습니다. 왜 '+word[actual]+'입니까?','시장 예상은 '+num(watch.expected)+', 결정은 '+num(r.rate)+'입니다. 물가 '+num(s.inflation)+', 성장 전망 '+num(macro.gdpForecast)+', GDP갭률 '+num(macro.gdpGap)+'를 봤습니다.');
+ if(watch&&favorite!==actual)add('surprise','decision',110,'BOK워치는 '+word[favorite]+' 확률을 '+watch.probabilities[favorite]+'%로 봤습니다. 왜 '+pressMove(r.change)+'입니까?','시장 예상은 '+num(watch.expected)+', 결정은 '+num(r.rate)+'입니다. 물가 '+num(s.inflation)+', 성장 전망 '+num(macro.gdpForecast)+', GDP갭률 '+num(macro.gdpGap)+'를 봤습니다.');
+ else if(Math.abs(r.change)===.5)add('size','decision',108,'한 번에 '+pressMove(r.change)+'한 이유는요?',r.change>0?'물가상승률 '+num(s.inflation)+'와 환율 '+money(s.fx)+'을 고려했습니다. 대출 부담도 점검하겠습니다.':'성장 전망 '+num(macro.gdpForecast)+'와 대출금리 '+num(s.loan)+'를 봤습니다. 환율과 부채도 살피겠습니다.');
  else if(r.change&&last?.change===r.change)add('streak','decision',106,'두 번 연속 '+moveWord(r.change)+'입니다. 다음에도 이어집니까?','두 차례 결정이 소비와 대출에 미친 영향부터 보겠습니다.');
  else if(!r.review&&new Set((r.runoff??r.votes).map(v=>v.vote)).size>1)add('split','decision',103,'위원들 의견이 왜 갈렸습니까?','다른 금리안도 나왔습니다. 표만 보고 각 위원의 이유를 단정하긴 어렵습니다.');
  else add('decision','decision',100,'오늘 '+moveWord(r.change)+'의 근거는 무엇입니까?','물가 '+num(s.inflation)+', 성장 전망 '+num(macro.gdpForecast)+', 금융위험 '+num(s.stress,'/100')+'을 함께 봤습니다.');

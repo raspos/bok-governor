@@ -1,4 +1,7 @@
+export const modelRevision=2;
 export const neutralRate=2.5;
+// Match the difference a player gets from the two displayed year-on-year rates.
+export const inflationDelta=(from,to)=>Number((Number(to.toFixed(2))-Number(from.toFixed(2))).toFixed(2));
 export const calm=Object.freeze({oil:0,world:0,fed:0,risk:0,sensitivity:1});
 export const initial = Object.freeze({month:0, rate:3, fed:3.88, inflation:2.8, growth:1.8, fx:1440, stress:32, unemployment:3.1, debt:4.6, housing:2.4, loan:4.57, oil:75, consumption:1.7, investment:1.8, debtStock:100, imbalance:40, expectations:2.5, capacity:1.9, gaps:Object.freeze([.5,.5,.5])});
 export const metrics = {
@@ -89,9 +92,18 @@ export function advance(s,rate,e){
  const stress=clamp(30+.76*(s.stress-30)+e.risk+delta*(s.stress>60?12:4)-1.4*e.world+.045*(s.imbalance-40),0,100);
  const loan=clamp(s.loan+.64*delta+.008*(stress-s.stress)+.2*(rate+1.57-s.loan),0,15);
  const demand=lag([.26,.16,.065]);
- const prices=lag([.14,.14,.05,.025]);
+ // Prices respond mostly to earlier rates. A change today still moves FX and loans.
+ const prices=lag([.006,.012,.019,.018]);
  const growth=clamp(s.capacity+.75*(s.growth-s.capacity)-e.sensitivity*(s.stress>60?1.55:1)*demand+.36*e.world-.007*e.oil-.008*Math.max(0,stress-40),-6,8);
- const inflation=clamp(2+.79*(s.inflation-2)+.05*(s.expectations-2)+.045*(s.growth-s.capacity)-e.sensitivity*prices+.011*e.oil+.002*(fx-s.fx)+(e.demandPrices??0),-3,12);
+ // Game calibration in percentage points per month, not a fitted CPI forecast.
+ // Keep small price moves almost linear. When shocks stack up, the response
+ // tapers smoothly, with more room in high-inflation or recession scenarios.
+ const gap=s.inflation-2;
+ const pressure=-.081*gap+.011*(s.expectations-2)+.018*(s.growth-s.capacity)
+  -e.sensitivity*prices+.0045*e.oil+.00065*(fx-s.fx)+.35*(e.demandPrices??0);
+ const pace=.095+.055*clamp((Math.abs(gap)-.35)/.65,0,1);
+ const change=pressure/Math.pow(1+(pressure/pace)**4,.25);
+ const inflation=clamp(s.inflation+change,-3,12);
  const consumption=clamp(1.9+.71*(s.consumption-1.9)-.78*e.sensitivity*demand+.24*e.world-.009*e.oil-.004*(s.debtStock-100),-7,9);
  const investmentTrend=1.9+.35*(s.capacity-1.9);
  const investment=clamp(investmentTrend+.69*(s.investment-investmentTrend)-1.18*e.sensitivity*demand+.54*e.world-.011*(stress-30),-10,12);

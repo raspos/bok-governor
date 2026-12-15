@@ -1,5 +1,7 @@
 import {clamp} from './economy.mjs';
 import {seededDraw} from './scenarios.mjs';
+import {policyMoves} from './goals.mjs';
+import {voteRunoff} from './committee.mjs';
 
 export const constituencies={mortgage:'주택담보대출 차주',shops:'자영업자',youth:'청년·취업준비생',savers:'은퇴자·예금자',firms:'중소기업 경영자',consumers:'일반 소비자'};
 export function openingPolitics(){return {approval:55,groups:Object.fromEntries(Object.keys(constituencies).map(k=>[k,55])),independence:72,coordination:60,confidence:70,grounded:0,concessions:0};}
@@ -80,7 +82,8 @@ export function requestsReview(game,record){
  && seededDraw(game.seed,s.month,93299)<.07;
 }
 export function reconsider(record,ballots,runoff){
- if(ballots.length!==7||ballots.some(v=>![-.25,0,.25].includes(v)))throw Error('Invalid reconsideration');
+ const legal=v=>policyMoves.includes(v)&&record.origin.rate+v>=0&&record.origin.rate+v<=10;
+ if(!legal(record.change)||ballots.length!==7||ballots.some(v=>!legal(v)))throw Error('Invalid reconsideration');
  const original=record.change;
  const support=ballots.filter(v=>v===original).length;
  if(support>=5){
@@ -88,8 +91,9 @@ export function reconsider(record,ballots,runoff){
  const approved=Math.abs(s.inflation-2)>.55||s.stress>45||s.growth>s.capacity-.6;
  return {support,president:approved?'확정':'불채택',change:approved?original:0,ballots,original};
  }
- if(runoff.length!==7||runoff.some(v=>v===original||![-.25,0,.25].includes(v)))throw Error('Invalid substitute vote');
- const replacement=[...runoff].sort((a,b)=>a-b)[3];
- return {support,president:null,change:replacement,ballots,original,runoff};
+ if(runoff?.length!==7||runoff.some(v=>v===original||!legal(v)))throw Error('Invalid substitute vote');
+ // Four substitutes are possible now. A median ballot need not have a majority.
+ const result=voteRunoff(runoff.map(vote=>({vote})));
+ return {support,president:null,change:result.change,ballots,original,runoff:result.runoff?.map(v=>v.vote)??runoff};
 }
 

@@ -7,12 +7,13 @@ import {backgrounds,getCommittee,selectRoster,persuasionCase,memberMemory,voteRu
 import {policyPressure} from './committee.mjs';
 import {persuasionLeft} from './abilities.mjs';
 import {currentWatch,releasedWatch,scoreWatch} from './watch.mjs';
-import {evaluateGoal} from './goals.mjs';
+import {evaluateGoal,policyMoves} from './goals.mjs';
 import {conferenceFor,conferenceSummary} from './press.mjs';
 const originalThresholds=[[.40,-.34],[.30,-.10],[.43,-.29],[.28,-.12],[.35,-.50],[.32,-.42]];
 export const briefs={prices:'물가의 목표 복귀',activity:'내수와 고용의 하방 위험',markets:'환율과 금융안정'};
-export const moves=[-.25,0,.25];
-export const label=d=>d>0?'0.25%p 인상':d<0?'0.25%p 인하':'동결';
+export const moves=policyMoves;
+export const availableMoves=rate=>moves.filter(d=>rate+d>=0&&rate+d<=10);
+export const label=d=>d===0?'동결':Math.abs(d).toFixed(2)+'%p '+(d>0?'인상':'인하');
 export const legacyKeys=['debtStock','imbalance','expectations','capacity'];
 const meetingMonths=dates.map(date=>Number(date.slice(5,7)));
 export function start(seed,background,scenarioId='standard'){
@@ -43,7 +44,17 @@ export function respondGovernment(game,reply){
  if(game.phase!=='government')throw Error('No government event');
  return {...game,context:{...game.context,interaction:governmentReply(game,reply)},phase:'meeting'};
 }
+// A matching 50 bp motion lowers the extra hurdle for a large move. Members
+// can also back a large move independently in an acute shock.
+function memberPreference(signal,raise,cut,motion,options){
+ const up=motion===.5 ? .8 : 1.6;
+ const down=motion===-.5 ? .8 : 1.6;
+ const move=signal>raise+up ? .5 : signal>raise ? .25 :
+            signal<cut-down ? -.5 : signal<cut ? -.25 : 0;
+ return clamp(move,options[0],options.at(-1));
+}
 export function opinions(s,focus,proposal=0,forecast='보합',market=openingMarket,game={}){
+ const options=availableMoves(s.rate);
  return getCommittee(game).map((member,i)=>{
  const [p,g,f,x]=member.weights;
  const signals={prices:p*(s.inflation-2+.22*(s.expectations-2)),activity:g*(s.growth-s.capacity),markets:f*((s.debt-3)*.2+(s.imbalance-40)*.018)-f*(s.stress-30)*.065+x*(s.fx-1400)/110};
@@ -69,8 +80,8 @@ export function opinions(s,focus,proposal=0,forecast='보합',market=openingMark
   ?'성장률 전망이 '+macro.gdpForecast.toFixed(1)+'%로 견조하고 GDP갭률도 +'+macro.gdpGap.toFixed(1)+'%로 잠재생산을 웃돌아 수요측 물가 압력에 유의해야 합니다.'
   :'실질 GDP 성장률 전망 '+macro.gdpForecast.toFixed(1)+'%, GDP갭률 '+macro.gdpGap.toFixed(1)+'% (경기동행지수 '+macro.cci.toFixed(1)+'p)';
  const details={prices:'소비자물가 상승률 '+s.inflation.toFixed(2)+'%, 기대인플레이션 '+s.expectations.toFixed(2)+'%',activity:activityText,markets:'환율 '+Math.round(s.fx)+'원, 금융위험 '+Math.round(s.stress)+'/100'};
- const initial=score>raise?.25:score<cut?-.25:0;
- const vote=judgment>raise?.25:judgment<cut?-.25:0;
+ const initial=memberPreference(score,raise,cut,0,options);
+ const vote=memberPreference(judgment,raise,cut,proposal,options);
  const negotiated=game.context?.persuasion?.filter(a=>a.id===member.id&&a.proposal===proposal).at(-1);
  return {id:member.id,name:member.name,role:i===0?'부총재':'위원',philosophy:member.philosophy,initial,vote:negotiated?.final??vote,reason:briefs[risk],detail:details[risk],persuaded:negotiated?.changed??(vote!==initial)};
  });
@@ -78,7 +89,7 @@ export function opinions(s,focus,proposal=0,forecast='보합',market=openingMark
 export function negotiate(game,id,proposal,focus,forecast,method,follow){
  const prior=game.context?.persuasion??[];
  const specialist=follow==='specialist'&&(backgrounds[game.background]??backgrounds.scholar).bonus===method;
- if(game.phase!=='meeting'||persuasionLeft(game)<=0||prior.some(p=>p.id===id)||!moves.includes(proposal)||!Object.hasOwn(evidenceNames,method)||!specialist&&!['crosscheck','insist'].includes(follow))throw Error('Invalid persuasion');
+ if(game.phase!=='meeting'||persuasionLeft(game)<=0||prior.some(p=>p.id===id)||!availableMoves(game.state.rate).includes(proposal)||!Object.hasOwn(evidenceNames,method)||!specialist&&!['crosscheck','insist'].includes(follow))throw Error('Invalid persuasion');
  const member=getCommittee(game).find(m=>m.id===id);
  if(!member)throw Error('Unknown committee member');
  const current=opinions(game.state,focus,proposal,forecast,game.market,game).find(m=>m.id===id);
@@ -88,7 +99,7 @@ export function negotiate(game,id,proposal,focus,forecast,method,follow){
  return {...game,context:{...game.context,events:game.context?.events??activeIncidents(game),persuasion:[...prior,used],draft:{proposal,focus,forecast}}};
 }
 export function decide(game,proposal,focus,forecast){
- if(game.phase!=='meeting'||!moves.includes(proposal)||!Object.hasOwn(briefs,focus)||!['하락','보합','상승'].includes(forecast))throw new Error('Invalid decision');
+ if(game.phase!=='meeting'||!availableMoves(game.state.rate).includes(proposal)||!Object.hasOwn(briefs,focus)||!['하락','보합','상승'].includes(forecast))throw new Error('Invalid decision');
  const s=game.state;
  const votes=[{name:'총재',vote:proposal,initial:proposal,reason:briefs[focus]},...opinions(s,focus,proposal,forecast,game.market,game)];
  const {change,runoff}=voteRunoff(votes);
@@ -117,11 +128,11 @@ function finishVote(game,pending){
  return {...game,phase:'press',pending:{...pending,question:pressQuestion(game.records,pending)}};
 }
 export function resolveReview(game,motion){
- if(game.phase!=='review'||!moves.includes(motion))throw Error('Invalid review motion');
+ if(game.phase!=='review'||!availableMoves(game.pending.origin.rate).includes(motion))throw Error('Invalid review motion');
  const r=game.pending;
  const committee=opinions(r.origin,r.focus,motion,r.forecast,game.market,game);
  const ballots=[motion,...committee.map(v=>v.vote)];
- const alternatives=moves.filter(v=>v!==r.change);
+ const alternatives=availableMoves(r.origin.rate).filter(v=>v!==r.change);
  const runoff=ballots.map(v=>alternatives.includes(v)?v:[...alternatives].sort((a,b)=>Math.abs(v-a)-Math.abs(v-b)||Math.abs(a)-Math.abs(b))[0]);
  const review=reconsider(r,ballots,runoff);
  const rate=clamp(r.origin.rate+review.change,0,10);

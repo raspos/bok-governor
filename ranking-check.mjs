@@ -45,10 +45,31 @@ try{
   if(await page.locator('[data-action=step-1]:visible').count()&&!await page.locator('#goal-form:visible').count())await select('step-1');
   await page.locator('#goal-form input[value=inflation]').check();
   await click('#goal-form button');
+  if(i<2){
+   const amount=i===0?.5:-.5;
+   await page.locator('#decision [name="proposal"][value="'+amount+'"]').check();
+   assert.equal(await page.locator('.projection-table thead td').count(),5);
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+   if(!i){
+    await page.locator('.rate-choice').evaluate(f=>f.scrollIntoView({block:'center'}));
+    await page.screenshot({path:'artifacts/regular-rates.png'});
+    await select('step-3');
+    await click('.advanced-deck summary');
+    await page.locator('[data-action="gov-propose-0.5"][aria-pressed=true]').waitFor();
+    await select('gov-propose--0.5');
+    await page.locator('[data-action="gov-propose--0.5"][aria-pressed=true]').waitFor();
+    await select('gov-propose-0.5');
+   }
+  }
   if(!await page.locator('[data-action=step-4]:visible').count())await click('.council-agenda summary');
   await select('step-4');
   await select('proceed-to-vote');
   if(await page.locator('#review-form').count())await click('#review-form button');
+  if(i<2){
+   assert.equal(await page.locator('.ballot-summary span').count(),5);
+   assert.match(await page.locator('.ballot-roll li').first().innerText(),i===0?/0\.50%p 인상/:/0\.50%p 인하/);
+   if(!i)await page.screenshot({path:'artifacts/regular-ballot.png'});
+  }
   await click('.ballot-scene form button');
   if(await page.locator('#dot-form').count())await click('#dot-form button');
   for(let j=0;j<3;j++)await click('#qa-form button');

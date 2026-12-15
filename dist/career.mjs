@@ -58,7 +58,7 @@ const careerSecrets=[
  {id:'standard',title:'평범한 아침',icon:'dawn',story:'아침 뉴스 첫 소식은 경제 대신 첫눈이었다.',
   hint:'물가 1.8~2.2% · 성장률 1.5% 이상',met:s=>s.inflation>=1.8&&s.inflation<=2.2&&s.growth>=1.5},
  {id:'inflation',title:'분식집의 약속',icon:'shop',story:'“총재님, 올해도 김밥 한 줄에 삼천 원이에요.”',
-  hint:'금리 인상 1회 이상 · 물가 1.8~2.2%',met:(s,r)=>s.inflation>=1.8&&s.inflation<=2.2&&r.hikes>=1},
+  hint:'금리 인상 1회 이상 · 물가 1.8~2.4%',met:(s,r)=>s.inflation>=1.8&&s.inflation<=2.4&&r.hikes>=1},
  {id:'stagnation',title:'다시 켜진 간판',icon:'lamp',story:'문 닫았던 가게에 ‘직원 구함’이 붙었다.',
   hint:'금리 인하 2회 이상 · 성장률 2% 이상',met:(s,r)=>r.cuts>=2&&s.growth>=2},
  {id:'fx',title:'딜러의 저녁',icon:'moon',story:'외환 딜러가 모처럼 딸과 저녁을 먹었다.',

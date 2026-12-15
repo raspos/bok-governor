@@ -3,7 +3,7 @@ import {dates} from './schedule.mjs';
 
 export const goalKeys=['inflation','growth','debt','stress'];
 export const policyMetrics=goalKeys;
-export const policyMoves=[-.25,0,.25];
+export const policyMoves=[-.5,-.25,0,.25,.5];
 export const metricNotes={
  rate:'현재 적용되는 연 기준금리',inflation:'소비자물가 상승률(전년동월대비)',
  growth:'실질 GDP 성장률 동학 변수',capacity:'잠재성장률 추정치',
@@ -25,18 +25,26 @@ export const goalPeriod=(turn,s)=>{
  const end=(next?Number(next.slice(5,7)):13)-1;
  return {months:end-s.month,end,label:next?'다음 금통위 전':'2027년 말'};
 };
-export function goalOptions(s){
+export function goalOptions(s,months=1){
+ const cpi=rounded('inflation',s.inflation);
+ const step=.05*months;
+ const priceGoal=cpi>2.2
+  ?{name:'물가상승률 낮추기',min:null,limit:Math.max(2.2,rounded('inflation',cpi-step))}
+  :cpi<1.8
+   ?{name:'저물가 완화',min:Math.min(1.8,rounded('inflation',cpi+step)),limit:2.2}
+   :{name:'물가상승률 2% 부근 유지',min:1.8,limit:2.2};
  return [
- {key:'inflation',name:s.inflation>=2.2?'물가상승률을 낮추기':'물가상승률을 2% 부근으로 유지',limit:s.inflation>=2.2?rounded('inflation',s.inflation-.2):2.2,min:s.inflation>=2.2?null:1.8},
+ {key:'inflation',...priceGoal},
  {key:'growth',name:'실질 GDP 성장률 하락 방어',limit:null,min:rounded('growth',s.growth-.1)},
  {key:'debt',name:s.debt>.3?'가계신용 증가세를 늦추기':'가계신용 증가율을 0.3% 이내로 유지',limit:s.debt>.3?rounded('debt',s.debt-.3):.3,min:null},
  {key:'stress',name:s.stress>=35?'금융위험 완화':'금융위험을 현재 수준 가까이 유지',limit:rounded('stress',s.stress+(s.stress>=35?-2:1)),min:null}
  ];
 }
 export function chooseGoal(game,key){
- const option=goalOptions(game.state).find(g=>g.key===key);
+ const period=goalPeriod(game.turn,game.state);
+ const option=goalOptions(game.state,period.months).find(g=>g.key===key);
  if(game.phase!=='meeting'||!option)throw Error('Invalid policy target');
- return {...game,context:{...game.context,goal:{...option,from:game.state[key],...goalPeriod(game.turn,game.state)}}};
+ return {...game,context:{...game.context,goal:{...option,from:game.state[key],...period}}};
 }
 const goalScenarios=[
  calm,
@@ -45,7 +53,7 @@ const goalScenarios=[
 ];
 const constantPath=(state,rate,months,shock)=>project(state,rate,Array(months).fill(shock)).at(-1);
 export function goalForecast(state,months){
- return policyMoves.map(move=>{
+ return policyMoves.filter(move=>state.rate+move>=0&&state.rate+move<=10).map(move=>{
  const rate=goalRate(state,move);
  const [center,...edges]=goalScenarios.map(shock=>constantPath(state,rate,months,shock));
  return {move,rate,center,range:Object.fromEntries(policyMetrics.map(k=>[
@@ -59,7 +67,7 @@ export function goalMet(goal,value){
 }
 export function goalDifficulty(goal,rows){
  const central=rows.filter(r=>goalMet(goal,r.center[goal.key])).length;
- if(!central)return '기준 전망에서는 세 금리안 모두 목표 범위 밖';
+ if(!central)return '기준 전망에서는 금리안 모두 목표 범위 밖';
  const robust=rows.some(r=>r.range[goal.key].every(x=>goalMet(goal,x)));
  return central+'개 금리안의 기준 전망이 목표 범위 안 · '+(robust?'시험한 충격에도 범위를 유지하는 안이 있음':'충격에 따라 미달 가능');
 }

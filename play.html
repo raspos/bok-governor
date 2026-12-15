@@ -1678,6 +1678,33 @@ body #databrew-analytics-preferences a{color:#ffda99}
 body #databrew-analytics-preferences button{background:#1b2f44;color:#ffe4b4;border-color:#907c5a;flex:1;font:550 14px/1.3 var(--type-ui);border-radius:6px}
 @media(max-width:560px){body #databrew-analytics-preferences .db-analytics-actions{display:grid;grid-template-columns:1fr 1fr}body #databrew-analytics-preferences button:last-child{grid-column:1/-1}}
 
+/* Five policy choices, with the same ordering in the preview and vote. */
+#main .council-scene .decision-desk .rate-choice .choice,
+.ballot-scene .ballot-summary{grid-template-columns:repeat(var(--choices,5),minmax(0,1fr))}
+#main .council-scene .decision-desk .rate-choice .choice{gap:clamp(4px,1vw,10px)}
+#main .rate-choice .choice label{position:relative;min-width:0;white-space:nowrap;line-height:1.4}
+#main .rate-choice .choice label:focus-within{outline:2px solid #ffdd98;outline-offset:1px}
+#main .rate-choice label small{font-weight:500;color:#cdd8e7;font-size:14px}
+#main .rate-choice label:has(:checked) small{color:#f4d293}
+.council-scene .projection-table{font-variant-numeric:tabular-nums}
+.council-scene .projection-table th:first-child{width:19%}
+.ballot-roll .ballot-shift{text-align:right;line-height:1.35}
+.ballot-roll .ballot-shift small{color:#edc78d;font-size:.88em}
+@media(max-width:420px){.ballot-roll .ballot-shift small{display:block}}
+.ballot-scene .ballot-summary span{font-variant-numeric:tabular-nums;letter-spacing:-.035em}
+.council-scene .more-forecast .rate-scenarios-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr))}
+@media(max-width:625px){
+ .ballot-scene .ballot-summary{padding-inline:2%}
+ .ballot-scene .ballot-summary span{font-size:clamp(11px,3.2vw,14px)}
+ #main .council-scene .decision-desk .rate-choice .choice label{padding:9px 0;gap:3px;font-size:13px}
+ #main .rate-choice label strong{font-size:clamp(14px,3.9vw,18px)}
+ #main .rate-choice label small{font-size:clamp(11px,3.1vw,14px);letter-spacing:-.04em}
+ #main .projection-table{font-size:clamp(11px,3.05vw,14px);letter-spacing:-.04em}
+ #main .projection-table td{padding-inline:0;white-space:nowrap}
+ #main .projection-table th:first-child{width:20%}
+ #main .projection-table th{overflow-wrap:normal;word-break:normal}
+}
+
 /* The archive has an independent scroller below its tab strip, including in landscape. */
 dialog.career-dialog,.career-result{
  --cr-gold:#efd099;--cr-dim:#bcc9da;--cr-line:#d8e5ff29;--cr-space:clamp(14px,4.8vw,28px);
@@ -1847,7 +1874,7 @@ body:has(.career-dialog[open]){overflow:hidden}
 .q-next{font-size:clamp(13px,1.5vw,16px);font-weight:500;color:#bdcadd}
 .q-next b{color:#f1ce91;text-align:right;font-weight:600}
 .q-stage h1{color:#fff2d7;font-family:var(--type-serif);font-weight:800;font-size:clamp(23px,3.8vw,34px);letter-spacing:-.05em;line-height:1.4;margin:10px 0 0;text-wrap:balance}
-.q-stats,.q-rates,.q-replay{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,1.5vw,14px)}
+.q-stats,.q-replay{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,1.5vw,14px)}
 .q-stats{margin:clamp(16px,3.5svh,32px) 0;text-align:center}
 .q-stats div{display:grid;gap:3px;position:relative}
 .q-stats div+div:before{content:"";position:absolute;left:-5px;top:10%;bottom:10%;width:1px;background:#faf7ef20}
@@ -1857,12 +1884,15 @@ body:has(.career-dialog[open]){overflow:hidden}
 .q-prompt{display:flex;align-items:center;gap:12px;color:#ffe0a7;font-size:15px;letter-spacing:.04em;justify-content:center;margin-bottom:13px;font-weight:700}
 .q-prompt:before,.q-prompt:after{content:"";height:1px;background:#c3a5745e;flex:1}
 .q-rate,.q-phone button{background:linear-gradient(140deg,#243c55,#172b41);border:1px solid #8ea3b785;box-shadow:inset 0 0 0 3px #09111e30;color:white;border-radius:10px;min-width:0}
-.q-rate{display:grid;gap:4px;padding:clamp(12px,2svh,18px) 2px;justify-items:center;line-height:1.4}
-.q-rate span{font-size:clamp(16px,2.3vw,21px);color:#a2ddf7;font-weight:700}
-.q-rate:nth-child(2) span{color:#f9db99}
-.q-rate:nth-child(3) span{color:#ffb09b}
-.q-rate strong{font-size:clamp(21px,3vw,28px);letter-spacing:-.045em}
-.q-rate small{font-size:13px;color:#c4d3e2;font-weight:500}
+.q-rates{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(4px,1.3vw,12px)}
+.q-rate{display:grid;gap:4px;padding:clamp(12px,2svh,18px) 0;justify-items:center;line-height:1.4;white-space:nowrap}
+.q-rate.cut{--tone:#a2ddf7}
+.q-rate.hold{--tone:#f9db99;border-color:#d4ad6a99;background:linear-gradient(140deg,#364050,#242f40)}
+.q-rate.hike{--tone:#ffb09b}
+.q-rate span{font-size:clamp(15px,2.3vw,20px);color:var(--tone);font-weight:700}
+.q-rate strong{font-size:clamp(16px,4.55vw,26px);letter-spacing:-.055em}
+.q-rate small{font-size:clamp(12px,3.25vw,16px);letter-spacing:-.025em;color:var(--tone);font-weight:550}
+.q-rate:disabled{opacity:.45;cursor:default}
 .q-rate:focus-visible,.q-phone button:focus-visible{outline-offset:-3px}
 .q-frame .q-details{margin:12px auto 0;display:flex;align-items:center;justify-content:center;gap:7px;font-size:14px;color:#e6ca9b;padding:0 18px;background:none;min-height:44px;border:0}
 .q-continue{min-height:55px;display:flex;align-items:center;justify-content:center;gap:12px;width:100%;border-radius:8px;background:linear-gradient(130deg,#ffda92,#ffedc5,#f1c67f);border:1px solid #ffdd96;color:#102034;box-shadow:inset 0 0 0 3px #92673529;font-weight:750;font-size:18px}
@@ -1889,7 +1919,7 @@ body:has(.career-dialog[open]){overflow:hidden}
 .q-history div{padding:10px;border-bottom:1px solid #0001}
 [data-action=daily-ranking]{width:100%;min-height:48px;margin-top:12px}
 [data-action=rank-list]{margin:8px auto;width:100%}
-@media(hover:hover){.q-rate:hover,.q-phone button:hover{transform:translateY(-2px);border-color:#fad79c;filter:brightness(1.14)}}
+@media(hover:hover){.q-rate:not(:disabled):hover,.q-phone button:hover{transform:translateY(-2px);border-color:#fad79c;filter:brightness(1.14)}}
 @media(prefers-reduced-motion:no-preference){
  :root:not(.reduce-motion) .q-frame .q-view>div{animation:q-focus 9s ease-out both}
  :root:not(.reduce-motion) .q-wire{animation:q-flash .32s ease-out}
@@ -1916,7 +1946,9 @@ body:has(.career-dialog[open]){overflow:hidden}
  .q-rate{padding:9px 0}
 }
 @media(max-width:365px){
- .q-stats strong,.q-rate strong{font-size:19px}
+ .q-stats strong{font-size:19px}
+ .q-rate strong{font-size:15px}
+ .q-rate small{font-size:11px}
  .q-body{padding-inline:11px}
  .q-wire{font-size:16px}
  .premiere .other-modes .menu-key{font-size:13px;gap:4px}
@@ -1932,7 +1964,7 @@ body:has(.career-dialog[open]){overflow:hidden}
 :root[data-scene=end] #main:has(.q-replay):not(:has(.title-scene,.appointment)){max-width:820px;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
 .q-replay button:first-child{border:1px solid #ffdfa6;background:linear-gradient(125deg,#e6b466,#ffedc2,#edbd70);color:#102038;font-weight:700}
 .q-replay .secondary{border:1px solid #ba9d6f88;color:#f6d596;background:#132439}
-@media(min-width:650px) and (max-height:500px){
+@media(min-width:540px) and (max-height:500px){
  #main:has(.q-frame):not(:has(.title-scene,.appointment)){padding:calc(4px + env(safe-area-inset-top)) calc(12px + var(--bleed-x)) calc(4px + env(safe-area-inset-bottom))}
  .q-frame{position:relative;width:min(100%,860px)}
  .q-frame .q-details{position:absolute;top:0;right:50px;margin:0;padding:0 8px}
@@ -1964,6 +1996,18 @@ body:has(.career-dialog[open]){overflow:hidden}
  .q-phone button{grid-column:2}
  .q-phone button:first-of-type{grid-row:1/3}
  .q-phone button:last-of-type{grid-row:3/5}
+}
+@media(min-width:540px) and (max-width:680px) and (max-height:500px){
+ .q-stage:not(:has(.q-phone)){grid-template-columns:36% 64%}
+ .q-stage .q-body{padding:8px 10px}
+ .q-stage h1{font-size:17px;margin-top:4px}
+ .q-stats{margin:6px 0}
+ .q-stats strong{font-size:18px}
+ .q-rates{gap:4px}
+ .q-rate span{font-size:14px}
+ .q-rate strong{font-size:16px}
+ .q-rate small{font-size:11px}
+ .q-rate{padding:4px 0}
 }
 
 dialog.share-card {
@@ -2025,7 +2069,10 @@ dialog.share-card::backdrop{background:#020915c9;backdrop-filter:blur(6px);-webk
 const scheduleSource='https://www.bok.or.kr/portal/bbs/B0000502/view.do?menuNo=201263&nttId=11066075';
 
 
+const modelRevision=2;
 const neutralRate=2.5;
+// Match the difference a player gets from the two displayed year-on-year rates.
+const inflationDelta=(from,to)=>Number((Number(to.toFixed(2))-Number(from.toFixed(2))).toFixed(2));
 const calm=Object.freeze({oil:0,world:0,fed:0,risk:0,sensitivity:1});
 const initial = Object.freeze({month:0, rate:3, fed:3.88, inflation:2.8, growth:1.8, fx:1440, stress:32, unemployment:3.1, debt:4.6, housing:2.4, loan:4.57, oil:75, consumption:1.7, investment:1.8, debtStock:100, imbalance:40, expectations:2.5, capacity:1.9, gaps:Object.freeze([.5,.5,.5])});
 const metrics = {
@@ -2116,9 +2163,18 @@ function advance(s,rate,e){
  const stress=clamp(30+.76*(s.stress-30)+e.risk+delta*(s.stress>60?12:4)-1.4*e.world+.045*(s.imbalance-40),0,100);
  const loan=clamp(s.loan+.64*delta+.008*(stress-s.stress)+.2*(rate+1.57-s.loan),0,15);
  const demand=lag([.26,.16,.065]);
- const prices=lag([.14,.14,.05,.025]);
+ // Prices respond mostly to earlier rates. A change today still moves FX and loans.
+ const prices=lag([.006,.012,.019,.018]);
  const growth=clamp(s.capacity+.75*(s.growth-s.capacity)-e.sensitivity*(s.stress>60?1.55:1)*demand+.36*e.world-.007*e.oil-.008*Math.max(0,stress-40),-6,8);
- const inflation=clamp(2+.79*(s.inflation-2)+.05*(s.expectations-2)+.045*(s.growth-s.capacity)-e.sensitivity*prices+.011*e.oil+.002*(fx-s.fx)+(e.demandPrices??0),-3,12);
+ // Game calibration in percentage points per month, not a fitted CPI forecast.
+ // Keep small price moves almost linear. When shocks stack up, the response
+ // tapers smoothly, with more room in high-inflation or recession scenarios.
+ const gap=s.inflation-2;
+ const pressure=-.081*gap+.011*(s.expectations-2)+.018*(s.growth-s.capacity)
+  -e.sensitivity*prices+.0045*e.oil+.00065*(fx-s.fx)+.35*(e.demandPrices??0);
+ const pace=.095+.055*clamp((Math.abs(gap)-.35)/.65,0,1);
+ const change=pressure/Math.pow(1+(pressure/pace)**4,.25);
+ const inflation=clamp(s.inflation+change,-3,12);
  const consumption=clamp(1.9+.71*(s.consumption-1.9)-.78*e.sensitivity*demand+.24*e.world-.009*e.oil-.004*(s.debtStock-100),-7,9);
  const investmentTrend=1.9+.35*(s.capacity-1.9);
  const investment=clamp(investmentTrend+.69*(s.investment-investmentTrend)-1.18*e.sensitivity*demand+.54*e.world-.011*(stress-30),-10,12);
@@ -2138,7 +2194,7 @@ function project(s,rate,shocks){return shocks.reduce((path,e)=>[...path,advance(
 
 const goalKeys=['inflation','growth','debt','stress'];
 const policyMetrics=goalKeys;
-const policyMoves=[-.25,0,.25];
+const policyMoves=[-.5,-.25,0,.25,.5];
 const metricNotes={
  rate:'현재 적용되는 연 기준금리',inflation:'소비자물가 상승률(전년동월대비)',
  growth:'실질 GDP 성장률 동학 변수',capacity:'잠재성장률 추정치',
@@ -2160,18 +2216,26 @@ const goalPeriod=(turn,s)=>{
  const end=(next?Number(next.slice(5,7)):13)-1;
  return {months:end-s.month,end,label:next?'다음 금통위 전':'2027년 말'};
 };
-function goalOptions(s){
+function goalOptions(s,months=1){
+ const cpi=rounded('inflation',s.inflation);
+ const step=.05*months;
+ const priceGoal=cpi>2.2
+  ?{name:'물가상승률 낮추기',min:null,limit:Math.max(2.2,rounded('inflation',cpi-step))}
+  :cpi<1.8
+   ?{name:'저물가 완화',min:Math.min(1.8,rounded('inflation',cpi+step)),limit:2.2}
+   :{name:'물가상승률 2% 부근 유지',min:1.8,limit:2.2};
  return [
- {key:'inflation',name:s.inflation>=2.2?'물가상승률을 낮추기':'물가상승률을 2% 부근으로 유지',limit:s.inflation>=2.2?rounded('inflation',s.inflation-.2):2.2,min:s.inflation>=2.2?null:1.8},
+ {key:'inflation',...priceGoal},
  {key:'growth',name:'실질 GDP 성장률 하락 방어',limit:null,min:rounded('growth',s.growth-.1)},
  {key:'debt',name:s.debt>.3?'가계신용 증가세를 늦추기':'가계신용 증가율을 0.3% 이내로 유지',limit:s.debt>.3?rounded('debt',s.debt-.3):.3,min:null},
  {key:'stress',name:s.stress>=35?'금융위험 완화':'금융위험을 현재 수준 가까이 유지',limit:rounded('stress',s.stress+(s.stress>=35?-2:1)),min:null}
  ];
 }
 function chooseGoal(game,key){
- const option=goalOptions(game.state).find(g=>g.key===key);
+ const period=goalPeriod(game.turn,game.state);
+ const option=goalOptions(game.state,period.months).find(g=>g.key===key);
  if(game.phase!=='meeting'||!option)throw Error('Invalid policy target');
- return {...game,context:{...game.context,goal:{...option,from:game.state[key],...goalPeriod(game.turn,game.state)}}};
+ return {...game,context:{...game.context,goal:{...option,from:game.state[key],...period}}};
 }
 const goalScenarios=[
  calm,
@@ -2180,7 +2244,7 @@ const goalScenarios=[
 ];
 const constantPath=(state,rate,months,shock)=>project(state,rate,Array(months).fill(shock)).at(-1);
 function goalForecast(state,months){
- return policyMoves.map(move=>{
+ return policyMoves.filter(move=>state.rate+move>=0&&state.rate+move<=10).map(move=>{
  const rate=goalRate(state,move);
  const [center,...edges]=goalScenarios.map(shock=>constantPath(state,rate,months,shock));
  return {move,rate,center,range:Object.fromEntries(policyMetrics.map(k=>[
@@ -2194,7 +2258,7 @@ function goalMet(goal,value){
 }
 function goalDifficulty(goal,rows){
  const central=rows.filter(r=>goalMet(goal,r.center[goal.key])).length;
- if(!central)return '기준 전망에서는 세 금리안 모두 목표 범위 밖';
+ if(!central)return '기준 전망에서는 금리안 모두 목표 범위 밖';
  const robust=rows.some(r=>r.range[goal.key].every(x=>goalMet(goal,x)));
  return central+'개 금리안의 기준 전망이 목표 범위 안 · '+(robust?'시험한 충격에도 범위를 유지하는 안이 있음':'충격에 따라 미달 가능');
 }
@@ -2239,6 +2303,7 @@ function activateAbility(g,choice){
  const lower=run(s.rate-.25,[calm,calm]),higher=run(s.rate+.25,[calm,calm]);
  action.report={key:choice==='prices'?'inflation':'growth',central:central[choice==='prices'?'inflation':'growth'],
  adverse:downside[choice==='prices'?'inflation':'growth'],lower:lower[choice==='prices'?'inflation':'growth'],higher:higher[choice==='prices'?'inflation':'growth']};
+ action.report.paths=policyMoves.filter(d=>s.rate+d>=0&&s.rate+d<=10).map(move=>({move,value:run(s.rate+move,[calm,calm])[action.report.key]}));
  }
  if(g.background==='politician'){
  action.grounded=choice==='prices'?Math.abs(s.inflation-2)>.25||Math.abs(s.expectations-2)>.25:s.growth<s.capacity-.2||s.loan>4.8;
@@ -2618,7 +2683,8 @@ function requestsReview(game,record){
  && seededDraw(game.seed,s.month,93299)<.07;
 }
 function reconsider(record,ballots,runoff){
- if(ballots.length!==7||ballots.some(v=>![-.25,0,.25].includes(v)))throw Error('Invalid reconsideration');
+ const legal=v=>policyMoves.includes(v)&&record.origin.rate+v>=0&&record.origin.rate+v<=10;
+ if(!legal(record.change)||ballots.length!==7||ballots.some(v=>!legal(v)))throw Error('Invalid reconsideration');
  const original=record.change;
  const support=ballots.filter(v=>v===original).length;
  if(support>=5){
@@ -2626,9 +2692,10 @@ function reconsider(record,ballots,runoff){
  const approved=Math.abs(s.inflation-2)>.55||s.stress>45||s.growth>s.capacity-.6;
  return {support,president:approved?'확정':'불채택',change:approved?original:0,ballots,original};
  }
- if(runoff.length!==7||runoff.some(v=>v===original||![-.25,0,.25].includes(v)))throw Error('Invalid substitute vote');
- const replacement=[...runoff].sort((a,b)=>a-b)[3];
- return {support,president:null,change:replacement,ballots,original,runoff};
+ if(runoff?.length!==7||runoff.some(v=>v===original||!legal(v)))throw Error('Invalid substitute vote');
+ // Four substitutes are possible now. A median ballot need not have a majority.
+ const result=voteRunoff(runoff.map(vote=>({vote})));
+ return {support,president:null,change:result.change,ballots,original,runoff:result.runoff?.map(v=>v.vote)??runoff};
 }
 
 
@@ -2721,7 +2788,8 @@ function memberMemory(game,record,next){
  return trust;
 }
 function voteRunoff(votes){
- const ranking=[-.25,0,.25].map(move=>({move,count:votes.filter(v=>v.vote===move).length})).sort((a,b)=>b.count-a.count||Math.abs(a.move)-Math.abs(b.move)||a.move-b.move);
+ if(votes.length!==7||votes.some(v=>!policyMoves.includes(v.vote)))throw Error('Invalid committee vote');
+ const ranking=policyMoves.map(move=>({move,count:votes.filter(v=>v.vote===move).length})).sort((a,b)=>b.count-a.count||Math.abs(a.move)-Math.abs(b.move)||a.move-b.move);
  if(ranking[0].count>=4)return {change:ranking[0].move,runoff:null};
  const options=ranking.slice(0,2).map(r=>r.move);
  const runoff=votes.map(v=>({...v,preferred:v.vote,vote:options.includes(v.vote)?v.vote:[...options].sort((a,b)=>Math.abs(a-v.vote)-Math.abs(b-v.vote)||Math.abs(a)-Math.abs(b))[0]}));
@@ -2732,7 +2800,6 @@ function voteRunoff(votes){
 
 
 const watchOutcomes=['raise','hold','cut'];
-const movesByOutcome={raise:.25,hold:0,cut:-.25};
 const watchNames={raise:'인상',hold:'동결',cut:'인하'};
 const pressureSign={war:.14,oil:.18,tariffs:-.14,finance:-.38,ai:-.22,fed:.26,chips:.12,fiscal:.20};
 const dayMs=86400000;
@@ -2778,10 +2845,17 @@ function forecastWatch(input){
  const logits=[input.rate<10?directional:-Infinity,.74-uncertainty,input.rate>0?-directional:-Infinity];
  const baseline=roundProbabilities(logits);
  const probabilities=calibrateWatch(baseline,watchCalibration);
- const expected=input.rate+(probabilities.raise-probabilities.cut)*.0025;
+ // Preserve three directional buckets for the chart and Brier score. Under
+ // stronger public pressure, some of each direction's probability moves to
+ // a 50bp step. These are percentages of all outcomes, not extra outcomes.
+ const halfPoint={
+  raise:input.rate<=9.5?Math.round(probabilities.raise*clamp((pressure-1.2)/3,0,1)):0,
+  cut:input.rate>=.5?Math.round(probabilities.cut*clamp((-pressure-1.2)/3,0,1)):0,
+ };
+ const expected=input.rate+(probabilities.raise-probabilities.cut+halfPoint.raise-halfPoint.cut)*.0025;
  const favorite=watchOutcomes.reduce((a,b)=>probabilities[b]>probabilities[a]?b:a,'hold');
  const index=scale=>Math.round(100/(1+Math.exp(-pressure*scale)));
- return {date:input.date,asOf:input.asOf,span,rate:input.rate,expected,probabilities,baseline,favorite,
+ return {date:input.date,asOf:input.asOf,span,rate:input.rate,expected,probabilities,halfPoint,baseline,favorite,
  pressure7:index(.65),pressure30:index(1),factors:factors.sort((a,b)=>Math.abs(b.value)-Math.abs(a.value)).slice(0,3)};
 }
 function currentWatch(game,visibleIncidents=[]){
@@ -2833,6 +2907,7 @@ const watchOutcomeLabel=k=>watchNames[k];
 const num=(n,u='%')=>Number(n).toFixed(2)+u;
 const money=n=>Math.round(n).toLocaleString('ko-KR')+'원';
 const moveWord=n=>n>0?'인상':n<0?'인하':'동결';
+const pressMove=n=>n?num(Math.abs(n),'%p')+' '+moveWord(n):'동결';
 const outlets={decision:'통화정책 출입기자',macro:'경제부 기자',markets:'금융시장 기자',stability:'금융안정 담당 기자',communication:'채권시장 담당 기자',government:'정책부 기자'};
 
 function openingStatement(record){
@@ -2840,10 +2915,14 @@ function openingStatement(record){
  const macro=derivedMacro(s);
  const stats=r.review?('공식 재의에서 기존 안에 '+r.review.support+'명이 찬성했습니다. '+(r.review.president?'대통령 최종 판단은 '+r.review.president+'입니다.':'대체안 결선을 거쳤습니다.')):null;
  const actual=r.runoff??r.votes;
- const votes=['인상','동결','인하'].map((k,i)=>k+' '+actual.filter(x=>x.vote===[.25,0,-.25][i]).length+'표').join(' · ');
+ const votes=[1,0,-1].map(sign=>moveWord(sign)+' '+actual.filter(x=>Math.sign(x.vote)===sign).length+'표').join(' · ');
+ const large=[.5,-.5].flatMap(step=>{
+  const n=actual.filter(x=>x.vote===step).length;
+  return n?[pressMove(step)+' '+n+'표']:[];
+ });
  const adopted=r.change>0?'물가와 금융위험을 우선했습니다. 이자 부담도 살피겠습니다.':r.change<0?'경기와 자금 사정을 우선했습니다. 환율과 부채를 주시하겠습니다.':'물가와 경기 중 어느 쪽 위험이 커지는지 지켜보겠습니다.';
- return {intro:'공보관 · 금리 결정 발표',rate:'기준금리 '+(r.change?num(s.rate)+' → ':'')+num(r.rate)+' '+moveWord(r.change),
- vote:stats??((r.runoff?'결선 표결 · ':'표결 · ')+votes),
+ return {intro:'공보관 · 금리 결정 발표',rate:'기준금리 '+(r.change?num(s.rate)+' → '+num(r.rate)+' ('+pressMove(r.change)+')':num(r.rate)+' 동결'),
+ vote:stats??((r.runoff?'결선 표결 · ':'표결 · ')+votes+(large.length?' (이 중 '+large.join(' · ')+')':'')),
  economy:'소비자물가 상승률 '+num(s.inflation)+', 실질 GDP 성장률 전망 '+num(macro.gdpForecast)+' (직전대비 '+(macro.gdpRevision>=0?'+':'')+num(macro.gdpRevision,'%p')+', GDP갭률 '+num(macro.gdpGap)+')입니다. 원/달러 환율은 '+money(s.fx)+', 미국 기준금리는 '+num(s.fed)+'입니다. 가계신용 증가율은 '+num(s.debt)+', 금융위험은 '+num(s.stress,'/100')+'입니다.',
  reasoning:adopted+' 6개월 물가상승률 전망은 '+r.forecast+'입니다.'};
 }
@@ -2857,7 +2936,8 @@ function questions(r,records,inaugural){
  const actual=r.change>0?'raise':r.change<0?'cut':'hold';
  const favorite=watch?.favorite;
  const word={raise:'인상',hold:'동결',cut:'인하'};
- if(watch&&favorite!==actual)add('surprise','decision',110,'BOK워치는 '+word[favorite]+' 확률을 '+watch.probabilities[favorite]+'%로 봤습니다. 왜 '+word[actual]+'입니까?','시장 예상은 '+num(watch.expected)+', 결정은 '+num(r.rate)+'입니다. 물가 '+num(s.inflation)+', 성장 전망 '+num(macro.gdpForecast)+', GDP갭률 '+num(macro.gdpGap)+'를 봤습니다.');
+ if(watch&&favorite!==actual)add('surprise','decision',110,'BOK워치는 '+word[favorite]+' 확률을 '+watch.probabilities[favorite]+'%로 봤습니다. 왜 '+pressMove(r.change)+'입니까?','시장 예상은 '+num(watch.expected)+', 결정은 '+num(r.rate)+'입니다. 물가 '+num(s.inflation)+', 성장 전망 '+num(macro.gdpForecast)+', GDP갭률 '+num(macro.gdpGap)+'를 봤습니다.');
+ else if(Math.abs(r.change)===.5)add('size','decision',108,'한 번에 '+pressMove(r.change)+'한 이유는요?',r.change>0?'물가상승률 '+num(s.inflation)+'와 환율 '+money(s.fx)+'을 고려했습니다. 대출 부담도 점검하겠습니다.':'성장 전망 '+num(macro.gdpForecast)+'와 대출금리 '+num(s.loan)+'를 봤습니다. 환율과 부채도 살피겠습니다.');
  else if(r.change&&last?.change===r.change)add('streak','decision',106,'두 번 연속 '+moveWord(r.change)+'입니다. 다음에도 이어집니까?','두 차례 결정이 소비와 대출에 미친 영향부터 보겠습니다.');
  else if(!r.review&&new Set((r.runoff??r.votes).map(v=>v.vote)).size>1)add('split','decision',103,'위원들 의견이 왜 갈렸습니까?','다른 금리안도 나왔습니다. 표만 보고 각 위원의 이유를 단정하긴 어렵습니다.');
  else add('decision','decision',100,'오늘 '+moveWord(r.change)+'의 근거는 무엇입니까?','물가 '+num(s.inflation)+', 성장 전망 '+num(macro.gdpForecast)+', 금융위험 '+num(s.stress,'/100')+'을 함께 봤습니다.');
@@ -3014,7 +3094,7 @@ function frontPage(game){
  const events=(r.incidents??[]).filter(e=>incidents[e.id]&&e.start<s.month);
  const names=events.map(e=>incidents[e.id].title);
  const m=k=>s[k]-o[k];
- const priceMove=Number((Number(s.inflation.toFixed(2))-Number(o.inflation.toFixed(2))).toFixed(2));
+ const priceMove=inflationDelta(o.inflation,s.inflation);
  const priceDirection=priceMove===0?'그대로였다':Math.abs(priceMove).toFixed(2)+'%포인트 '+(priceMove>0?'올랐다':'내렸다');
  const priceContext=s.inflation.toFixed(2)==='2.00'?'표시값 기준으로 2% 목표에 도달했다.':'발행일 상승률은 2% 목표를 '+(s.inflation>2?'웃돈다.':'밑돈다.');
  const scored=[
@@ -3037,6 +3117,7 @@ function frontPage(game){
  const publicEvent=gov==='minister'?'재정경제부는 현 금리가 경기 회복을 늦춘다는 입장을 공개했다.':gov==='hearing'?'국회 국정감사에서 의결과 전망 근거를 질의했다.':null;
  const watch=next?forecastWatch(publicWatchSnapshot(s,game.market,r,next,events,date)):null;
  const direction=r.rate>o.rate?'인상':r.rate<o.rate?'인하':'동결';
+ const rateDecision=r.rate===o.rate?direction:Math.abs(r.rate-o.rate).toFixed(2)+'%p '+direction;
 
  const consumer=m('consumption');
  const recovering=consumer>.05;
@@ -3208,7 +3289,7 @@ function frontPage(game){
  };
  const macroS=derivedMacro(s,o);
  const macroO=derivedMacro(o);
- const secondary=[measure('inflation')+' · 실질 GDP 성장률 전망 '+macroS.gdpForecast.toFixed(1)+'%', '직전 의결 '+r.rate.toFixed(2)+'% '+direction+(names.length?' · '+names[0]:'')];
+ const secondary=[measure('inflation')+' · 실질 GDP 성장률 전망 '+macroS.gdpForecast.toFixed(1)+'%', '직전 의결 '+r.rate.toFixed(2)+'% · '+rateDecision+(names.length?' · '+names[0]:'')];
  const leads={
  stress:'가계와 기업이 돈을 빌리기 어려워질 수 있다는 점이 이번 회의 이후 부각됐다. 기준금리 조정과 자금시장 대응은 영향 범위가 다르다.',
  fx:'달러를 사는 데 드는 원화가 늘었다. 원유 등 달러로 결제하는 품목의 원화 비용이 커질 수 있어 국내 물가에도 부담이다.',
@@ -3220,7 +3301,7 @@ function frontPage(game){
  const body=[
   leads[key],
   '전년 동월 대비 물가상승률은 '+o.inflation.toFixed(2)+'%에서 '+s.inflation.toFixed(2)+'%로 '+priceDirection+'. '+priceContext+(key==='inflation'?'':' 이번 1면이 주목한 지표는 '+measure(key)+'이다.'),
-  '직전 금통위는 기준금리를 '+r.rate.toFixed(2)+'%로 '+direction+'했다. '+(r.rate===o.rate?'동결을 선택해 이번 금리안과 동결 경로는 일치한다.':'새 충격이 없다는 가정에서 '+metrics[key][0]+' 모형값은 '+comparisonSentence(policy[key]-held[key],'동결 경로'))+' 실제 관측값은 '+comparisonSentence(s[key]-policy[key],'무충격 경로')+(names.length?' 이 기간 공개된 사건에는 '+names.join(' · ')+'이 포함됐다.':''),
+  '직전 금통위는 기준금리를 '+r.rate.toFixed(2)+'%로 '+rateDecision+'했다. '+(r.rate===o.rate?'동결을 선택해 이번 금리안과 동결 경로는 일치한다.':'새 충격이 없다는 가정에서 '+metrics[key][0]+' 모형값은 '+comparisonSentence(policy[key]-held[key],'동결 경로'))+' 실제 관측값은 '+comparisonSentence(s[key]-policy[key],'무충격 경로')+(names.length?' 이 기간 공개된 사건에는 '+names.join(' · ')+'이 포함됐다.':''),
   '은행 대출금리는 '+o.loan.toFixed(2)+'%에서 '+s.loan.toFixed(2)+'%로 움직였다. 민간소비 증가율은 '+macroO.privateConsumption.toFixed(1)+'%에서 '+macroS.privateConsumption.toFixed(1)+'%로 '+(recovering?'개선됐다.':weakening?'약해졌다.':'큰 변화가 없었다.')+(r.poll?' 게임 속 가상 여론조사의 국민 지지도는 '+r.poll.approval.toFixed(1)+'점이다.':'')+(publicEvent?' '+publicEvent:''),
   ...(inaugural?['신년 기자간담회에서 총재는 '+inaugural.label+'에 중점을 두겠다고 밝혔다. 당시 발언은 “'+inaugural.text+'”였다. 첫 의결 금리는 '+r.rate.toFixed(2)+'%다.']:[]),
   ...(publishedGoal&&r.goalResult?['기자회견에서 공개한 단기 목표는 '+(r.goalResult.met?'달성':'미달')+'했다. 이 평가는 게임의 해당 기간 관측값에 따른 것이다.']:[]),
@@ -3244,8 +3325,9 @@ function openFrontPage(game){
 
 const originalThresholds=[[.40,-.34],[.30,-.10],[.43,-.29],[.28,-.12],[.35,-.50],[.32,-.42]];
 const briefs={prices:'물가의 목표 복귀',activity:'내수와 고용의 하방 위험',markets:'환율과 금융안정'};
-const moves=[-.25,0,.25];
-const label=d=>d>0?'0.25%p 인상':d<0?'0.25%p 인하':'동결';
+const moves=policyMoves;
+const availableMoves=rate=>moves.filter(d=>rate+d>=0&&rate+d<=10);
+const label=d=>d===0?'동결':Math.abs(d).toFixed(2)+'%p '+(d>0?'인상':'인하');
 const legacyKeys=['debtStock','imbalance','expectations','capacity'];
 const meetingMonths=dates.map(date=>Number(date.slice(5,7)));
 function start(seed,background,scenarioId='standard'){
@@ -3276,7 +3358,17 @@ function respondGovernment(game,reply){
  if(game.phase!=='government')throw Error('No government event');
  return {...game,context:{...game.context,interaction:governmentReply(game,reply)},phase:'meeting'};
 }
+// A matching 50 bp motion lowers the extra hurdle for a large move. Members
+// can also back a large move independently in an acute shock.
+function memberPreference(signal,raise,cut,motion,options){
+ const up=motion===.5 ? .8 : 1.6;
+ const down=motion===-.5 ? .8 : 1.6;
+ const move=signal>raise+up ? .5 : signal>raise ? .25 :
+            signal<cut-down ? -.5 : signal<cut ? -.25 : 0;
+ return clamp(move,options[0],options.at(-1));
+}
 function opinions(s,focus,proposal=0,forecast='보합',market=openingMarket,game={}){
+ const options=availableMoves(s.rate);
  return getCommittee(game).map((member,i)=>{
  const [p,g,f,x]=member.weights;
  const signals={prices:p*(s.inflation-2+.22*(s.expectations-2)),activity:g*(s.growth-s.capacity),markets:f*((s.debt-3)*.2+(s.imbalance-40)*.018)-f*(s.stress-30)*.065+x*(s.fx-1400)/110};
@@ -3302,8 +3394,8 @@ function opinions(s,focus,proposal=0,forecast='보합',market=openingMarket,game
   ?'성장률 전망이 '+macro.gdpForecast.toFixed(1)+'%로 견조하고 GDP갭률도 +'+macro.gdpGap.toFixed(1)+'%로 잠재생산을 웃돌아 수요측 물가 압력에 유의해야 합니다.'
   :'실질 GDP 성장률 전망 '+macro.gdpForecast.toFixed(1)+'%, GDP갭률 '+macro.gdpGap.toFixed(1)+'% (경기동행지수 '+macro.cci.toFixed(1)+'p)';
  const details={prices:'소비자물가 상승률 '+s.inflation.toFixed(2)+'%, 기대인플레이션 '+s.expectations.toFixed(2)+'%',activity:activityText,markets:'환율 '+Math.round(s.fx)+'원, 금융위험 '+Math.round(s.stress)+'/100'};
- const initial=score>raise?.25:score<cut?-.25:0;
- const vote=judgment>raise?.25:judgment<cut?-.25:0;
+ const initial=memberPreference(score,raise,cut,0,options);
+ const vote=memberPreference(judgment,raise,cut,proposal,options);
  const negotiated=game.context?.persuasion?.filter(a=>a.id===member.id&&a.proposal===proposal).at(-1);
  return {id:member.id,name:member.name,role:i===0?'부총재':'위원',philosophy:member.philosophy,initial,vote:negotiated?.final??vote,reason:briefs[risk],detail:details[risk],persuaded:negotiated?.changed??(vote!==initial)};
  });
@@ -3311,7 +3403,7 @@ function opinions(s,focus,proposal=0,forecast='보합',market=openingMarket,game
 function negotiate(game,id,proposal,focus,forecast,method,follow){
  const prior=game.context?.persuasion??[];
  const specialist=follow==='specialist'&&(backgrounds[game.background]??backgrounds.scholar).bonus===method;
- if(game.phase!=='meeting'||persuasionLeft(game)<=0||prior.some(p=>p.id===id)||!moves.includes(proposal)||!Object.hasOwn(evidenceNames,method)||!specialist&&!['crosscheck','insist'].includes(follow))throw Error('Invalid persuasion');
+ if(game.phase!=='meeting'||persuasionLeft(game)<=0||prior.some(p=>p.id===id)||!availableMoves(game.state.rate).includes(proposal)||!Object.hasOwn(evidenceNames,method)||!specialist&&!['crosscheck','insist'].includes(follow))throw Error('Invalid persuasion');
  const member=getCommittee(game).find(m=>m.id===id);
  if(!member)throw Error('Unknown committee member');
  const current=opinions(game.state,focus,proposal,forecast,game.market,game).find(m=>m.id===id);
@@ -3321,7 +3413,7 @@ function negotiate(game,id,proposal,focus,forecast,method,follow){
  return {...game,context:{...game.context,events:game.context?.events??activeIncidents(game),persuasion:[...prior,used],draft:{proposal,focus,forecast}}};
 }
 function decide(game,proposal,focus,forecast){
- if(game.phase!=='meeting'||!moves.includes(proposal)||!Object.hasOwn(briefs,focus)||!['하락','보합','상승'].includes(forecast))throw new Error('Invalid decision');
+ if(game.phase!=='meeting'||!availableMoves(game.state.rate).includes(proposal)||!Object.hasOwn(briefs,focus)||!['하락','보합','상승'].includes(forecast))throw new Error('Invalid decision');
  const s=game.state;
  const votes=[{name:'총재',vote:proposal,initial:proposal,reason:briefs[focus]},...opinions(s,focus,proposal,forecast,game.market,game)];
  const {change,runoff}=voteRunoff(votes);
@@ -3350,11 +3442,11 @@ function finishVote(game,pending){
  return {...game,phase:'press',pending:{...pending,question:pressQuestion(game.records,pending)}};
 }
 function resolveReview(game,motion){
- if(game.phase!=='review'||!moves.includes(motion))throw Error('Invalid review motion');
+ if(game.phase!=='review'||!availableMoves(game.pending.origin.rate).includes(motion))throw Error('Invalid review motion');
  const r=game.pending;
  const committee=opinions(r.origin,r.focus,motion,r.forecast,game.market,game);
  const ballots=[motion,...committee.map(v=>v.vote)];
- const alternatives=moves.filter(v=>v!==r.change);
+ const alternatives=availableMoves(r.origin.rate).filter(v=>v!==r.change);
  const runoff=ballots.map(v=>alternatives.includes(v)?v:[...alternatives].sort((a,b)=>Math.abs(v-a)-Math.abs(v-b)||Math.abs(a)-Math.abs(b))[0]);
  const review=reconsider(r,ballots,runoff);
  const rate=clamp(r.origin.rate+review.change,0,10);
@@ -3831,8 +3923,8 @@ const rankingDate=()=>rankingEnabled?new Date(Date.now()+9*3600000).toISOString(
 // response if the governor later coordinates a different policy.
 function trackDaily(previous,next,enabled=rankingEnabled){
  if(!enabled||!next.daily)return next;
- if(next.phase==='inaugural'&&!next.inaugural.answers.length)return {...next,dailyActions:[]};
- if(!Array.isArray(previous?.dailyActions)||previous.daily!==next.daily)return next;
+ if(next.phase==='inaugural'&&!next.inaugural.answers.length)return {...next,dailyModel:modelRevision,dailyActions:[]};
+ if(previous?.dailyModel!==modelRevision||!Array.isArray(previous.dailyActions)||previous.daily!==next.daily)return next;
  const c=next.context;
  let row;
  switch(previous.phase){
@@ -3860,7 +3952,8 @@ function trackDaily(previous,next,enabled=rankingEnabled){
 
 function rankingPanel(g){
  if(!g)return rankingEnabled?'<button class="secondary" data-action="rank-list">전국 순위</button>':'';
- if(!rankingEnabled||g.phase!=='end'||g.daily!==rankingDate()||!g.dailyActions?.length)return '';
+ if(!rankingEnabled||g.phase!=='end'||g.daily!==rankingDate())return '';
+ if(g.dailyModel!==modelRevision||!g.dailyActions?.length)return '<p class="muted">이전 버전의 도전입니다. 새로 시작한 도전부터 순위에 등록할 수 있어요.</p>';
  return '<button class="secondary" data-action="daily-ranking">오늘의 전국 순위</button>';
 }
 
@@ -3875,7 +3968,7 @@ function rankingKey(day){
 }
 
 function openRanking(g,trigger){
- if(!rankingPanel(g))return;
+ if(!rankingPanel(g)||g&&g.dailyModel!==modelRevision)return;
  const viewing=!g;
  const dlg=document.createElement('dialog');
  dlg.className='pref-sheet';
@@ -3895,8 +3988,9 @@ function openRanking(g,trigger){
     signal:abort.signal,
     redirect:'error',referrerPolicy:'no-referrer',credentials:'omit',cache:'no-store',
     ...(!viewing&&{method:'POST',headers:{'Content-Type':'application/json'},
-     body:JSON.stringify({consent:true,day:g.daily,id:rankingKey(g.daily),actions:g.dailyActions})})
+     body:JSON.stringify({consent:true,model:g.dailyModel,day:g.daily,id:rankingKey(g.daily),actions:g.dailyActions})})
    });
+   if(response.status===412){status.textContent='게임이 업데이트됐습니다. 새로고침 후 다시 도전해 주세요.';return;}
    if(response.status===409){status.textContent='오늘의 순위 등록이 마감됐습니다.';return;}
    if(response.status===429){status.textContent='잠시 뒤 다시 시도해 주세요.';return;}
    if(response.status===422){status.textContent='선택 기록을 검증하지 못했습니다.';return;}
@@ -3989,7 +4083,7 @@ const careerSecrets=[
  {id:'standard',title:'평범한 아침',icon:'dawn',story:'아침 뉴스 첫 소식은 경제 대신 첫눈이었다.',
   hint:'물가 1.8~2.2% · 성장률 1.5% 이상',met:s=>s.inflation>=1.8&&s.inflation<=2.2&&s.growth>=1.5},
  {id:'inflation',title:'분식집의 약속',icon:'shop',story:'“총재님, 올해도 김밥 한 줄에 삼천 원이에요.”',
-  hint:'금리 인상 1회 이상 · 물가 1.8~2.2%',met:(s,r)=>s.inflation>=1.8&&s.inflation<=2.2&&r.hikes>=1},
+  hint:'금리 인상 1회 이상 · 물가 1.8~2.4%',met:(s,r)=>s.inflation>=1.8&&s.inflation<=2.4&&r.hikes>=1},
  {id:'stagnation',title:'다시 켜진 간판',icon:'lamp',story:'문 닫았던 가게에 ‘직원 구함’이 붙었다.',
   hint:'금리 인하 2회 이상 · 성장률 2% 이상',met:(s,r)=>r.cuts>=2&&s.growth>=2},
  {id:'fx',title:'딜러의 저녁',icon:'moon',story:'외환 딜러가 모처럼 딸과 저녁을 먹었다.',
@@ -4385,8 +4479,9 @@ function quickPoints(s,p){
  return Math.round(stability+growth+finance+clamp((p.approval-35)/2,0,15));
 }
 function quickMove(g,move){
- if(!g.quick||g.phase!=='quick'||!moves.includes(move)||g.turn!==g.records.length||g.turn>=dates.length)throw Error('Invalid rate decision');
- const s=g.state,rate=clamp(s.rate+move,0,10);
+ if(!g.quick||g.phase!=='quick'||g.turn!==g.records.length||g.turn>=dates.length)throw Error('Invalid rate decision');
+ if(!availableMoves(g.state.rate).includes(move))throw RangeError('Invalid policy rate change');
+ const s=g.state,rate=s.rate+move;
  const endMonth=dates[g.turn+1]?Number(dates[g.turn+1].slice(5,7))-1:12;
  const events=activeIncidents(g);
  const interval=tape(g.seed,12).slice(s.month,endMonth);
@@ -4433,7 +4528,7 @@ function cityView(s){
 }
 function publicVoice(s,before){
  const delta=k=>s[k]-before[k];
- const loan=delta('loan'),jobs=delta('growth'),prices=delta('inflation'),fx=delta('fx');
+ const loan=delta('loan'),jobs=delta('growth'),prices=inflationDelta(before.inflation,s.inflation),fx=delta('fx');
  const lines=[
   [Math.abs(loan)*2.2,'주택 대출자',loan>0?(s.month%2?'이자 내고 나면 생활비가 빠듯해요.':'대출 갈아탈 때를 놓쳤네요.'):(s.month%2?'이자 부담이 좀 줄겠네요.':'이번 달은 적금을 깰 필요 없겠어요.')],
   [Math.abs(s.housing-before.housing)*1.9,'신혼부부',s.housing>before.housing?'집 보러 갈 때마다 더 비싸네요.':'내 집 마련, 조금 더 기다려 볼까요?'],
@@ -4446,14 +4541,14 @@ function publicVoice(s,before){
  return {person,quote};
 }
 function quickNews(s,o){
- const loan=s.loan-o.loan, gap=s.growth-o.growth, inflation=s.inflation-o.inflation;
+ const loan=s.loan-o.loan, gap=s.growth-o.growth, inflation=inflationDelta(o.inflation,s.inflation);
  if(s.stress>=42&&s.stress>o.stress)return '금융 불안 확산, 위험 지수 '+s.stress.toFixed(0)+'점';
  if(s.fx>=1490&&s.fx>o.fx)return '원화 약세, 달러당 '+Math.round(s.fx).toLocaleString('ko-KR')+'원';
  if(s.growth<0&&o.growth>=0)return '성장률 마이너스 전환';
- if(Math.abs(s.inflation-2)<=.1&&Math.abs(o.inflation-2)>.1)return '물가상승률, 2% 목표 근접';
+ if(Math.abs(inflationDelta(2,s.inflation))<=.1&&Math.abs(inflationDelta(2,o.inflation))>.1)return '물가상승률, 2% 목표 근접';
  if(Math.abs(gap)>.35)return '성장률 '+quickPct(s.growth)+(gap>0?', 경기 반등':', 경기 둔화');
  if(Math.abs(loan)>.15)return '대출금리 '+quickPct(s.loan)+(loan>0?', 이자 부담 확대':', 이자 부담 완화');
- return '물가상승률 '+quickPct(s.inflation)+(Math.abs(inflation)<.005?' 유지':inflation>0?'로 상승':'로 하락');
+ return '물가상승률 '+quickPct(s.inflation)+(inflation===0?' 유지':inflation>0?'로 상승':'로 하락');
 }
 function cityReport(g){
  const r=g.records.at(-1),s=g.state,{person,quote}=publicVoice(s,r.origin);
@@ -4476,13 +4571,23 @@ function quickProblem(s,g){
 function quickStats(g,news){
  const r=g.records.at(-1),s=g.state;
  const stats=[['물가상승률',s.inflation,r?.origin.inflation],['성장률',s.growth,r?.origin.growth],['지지율',g.politics.approval,g.records.at(-2)?.politics.approval??55]];
- return '<div class="q-stats">'+stats.map(([k,x,y],i)=>'<div><span>'+k+'</span><strong>'+x.toFixed(i===2?1:2)+'%</strong><small>'+(news?quickDelta(x-y,'%p'):['목표 2%','잠재 '+quickPct(s.capacity),'금융위험 '+Math.round(s.stress)][i])+'</small></div>').join('')+'</div>';
+ return '<div class="q-stats">'+stats.map(([k,x,y],i)=>{
+  const change=news?(i===0?inflationDelta(y,x):x-y):null;
+  const caption=news?(change===0?'보합':quickDelta(change,'%p')):['목표 2%','잠재 '+quickPct(s.capacity),'금융위험 '+Math.round(s.stress)][i];
+  return '<div><span>'+k+'</span><strong>'+x.toFixed(i===2?1:2)+'%</strong><small>'+caption+'</small></div>';
+ }).join('')+'</div>';
 }
 function quickCall(g){
  return '<section class="q-phone"><div class="q-dial">'+glyph('phone')+'</div><small>대통령실 직통 전화</small><h1>대통령 한서원</h1><p>“'+(g.state.growth<g.state.capacity?'경기가 식고 있습니다.':'민생 지원 요청이 많습니다.')+'<br>정부도 돈을 풀까요?”</p><button data-action="q-coordinate"><strong>지원에 공조합니다</strong><span>소비 증가 · 물가 상승 압력</span></button><button data-action="q-evidence"><strong>금리로 대응하겠습니다</strong><span>추가 지원 없이 독자 결정</span></button></section>';
 }
 function quickRates(s){
- return '<div class="q-rates">'+moves.map((m,i)=>'<button class="q-rate" data-action="q-rate" data-step="'+i+'"><span>'+['↘ 인하','― 동결','↗ 인상'][i]+'</span><strong>'+quickPct(s.rate+m)+'</strong><small>'+['경기 부양','추이 관찰','물가 억제'][i]+'</small></button>').join('')+'</div>';
+ const options=availableMoves(s.rate);
+ return '<div class="q-rates" role="group" aria-label="기준금리 결정">'+moves.map((m,i)=>{
+  const rate=s.rate+m,disabled=!options.includes(m);
+  const [kind,title]=m<0?['cut','인하']:m>0?['hike','인상']:['hold','동결'];
+  return '<button class="q-rate '+kind+'" data-action="q-rate" data-step="'+i+'"'+(disabled?' disabled':'')+'>'+
+   '<span>'+title+'</span><strong>'+(disabled?'—':quickPct(rate))+'</strong><small>'+(m?quickDelta(m,'%p'):'유지')+'</small></button>';
+ }).join('')+'</div>';
 }
 function quickScreen(g){
  const s=g.state,r=g.records.at(-1),news=g.phase==='quick-news',last=g.turn===7;
@@ -4491,7 +4596,7 @@ function quickScreen(g){
  let panel;
  if(g.phase==='quick-call')panel=quickCall(g);
  else if(news){
-  panel=cityReport(g)+'<div class="q-body"><div class="q-next"><span>'+r.endMonth+'월 말 · 기준금리 '+quickPct(s.rate)+'</span><b>이번 결정 '+r.points+'점</b></div>'+quickStats(g,true)+
+  panel=cityReport(g)+'<div class="q-body"><div class="q-next"><span>'+(r.endMonth-r.origin.month)+'개월 뒤 · 기준금리 '+quickPct(s.rate)+'</span><b>이번 결정 '+r.points+'점</b></div>'+quickStats(g,true)+
   '<button class="q-continue" data-action="q-next">'+(last?'임기 결산':quickNext(g).phase==='quick-call'?glyph('phone')+' 대통령 전화 받기':'다음 결정')+glyph('arrow')+'</button></div>';
  }else{
   const event=activeIncidents(g).find(e=>e.start===s.month);
@@ -4677,7 +4782,7 @@ async function openShareCard(game,trigger){
 }
 
 
-const notice='게임의 전략성과 플레이 경험을 높이기 위해 실제 통화정책의 파급시차를 1~2개월로 압축했습니다. 게임 속 경제지표의 변화 시점과 크기는 실제 경제에 대한 예측이 아닙니다.';
+const notice='물가상승률은 전년 동월 대비입니다. 금리 효과는 게임 속 4개월에 걸쳐 반영됩니다. 실제 경제 전망과는 다릅니다.';
 const main=document.querySelector('#main');
 const dock=document.querySelector('#game-dock');
 const typeVariant=globalThis.location?.hash.match(/^#type=([abc])$/)?.[1]??'a';
@@ -4695,8 +4800,8 @@ let savedTerm=(game.phase==='setup'||game.phase==='scenario')?null:game;
 try{document.documentElement?.classList.toggle('reduce-motion',localStorage.getItem('bok-reduce-motion')==='1');}catch{}
 let selectedMember=null,argumentMethod=null,meetingStep=game.context?.uiStep??0;
 let speakingTurnIndex=0,speakingAutoPlay=true,speakingTimer=null,debateStarted=false,debateRoundCompleted=false,selectedGoalKey='inflation';
-const alternativeTo=change=>moves.find(d=>d!==change);
-let focus=game.context?.draft?.focus??'prices', forecast=game.context?.draft?.forecast??'하락', proposal=game.context?.draft?.proposal??0, alternative=alternativeTo(game.records.at(-1)?.change), metric='inflation', saveMessage='';
+const alternativeTo=record=>record?.change===0?(record.origin.rate>=.25?-.25:.25):0;
+let focus=game.context?.draft?.focus??'prices', forecast=game.context?.draft?.forecast??'하락', proposal=game.context?.draft?.proposal??0, alternative=alternativeTo(game.records.at(-1)), metric='inflation', saveMessage='';
 const value=(k,n)=>n.toLocaleString('ko-KR',{maximumFractionDigits:k==='fx'?0:2,minimumFractionDigits:k==='fx'||k==='stress'?0:2})+metrics[k][1];
 const signed=n=>(n>0?'+':'')+n.toFixed(2);
 const radio=(name,items,current)=>'<div class="choice">'+items.map(([v,t])=>'<label><input type="radio" '+(name==='goalKey'?'required ':'')+'name="'+name+'" value="'+v+'" '+(String(v)===String(current)?'checked':'')+'>'+t+'</label>').join('')+'</div>';
@@ -4713,7 +4818,7 @@ function commit(next){
  }
  if(game.phase==='setup'||game.phase==='scenario'){render(true);return;}
  if(next.phase!=='setup'&&next.phase!=='scenario')savedTerm=next;
- if(game.phase==='result'&&alternative===game.records.at(-1).change)alternative=alternativeTo(game.records.at(-1).change);
+ if(game.phase==='result')alternative=alternativeTo(game.records.at(-1));
  try{localStorage.setItem(key,JSON.stringify(next));saveMessage='';}catch{saveMessage='브라우저 저장을 사용할 수 없습니다. 이 탭에서 플레이를 계속할 수 있습니다.';}
  render(true);
 }
@@ -4901,23 +5006,23 @@ function goalPanel(){
  const g=game.context?.goal,term=goalPeriod(game.turn,game.state);
  return '<section class="panel goal-panel"><div class="eyebrow">정책 목표</div><h2>우선 목표</h2><p>'+term.label+'까지 · 모형 '+term.months+'개월</p>'+
  (g?'<p class="goal-number">'+metrics[g.key][0]+' <strong>'+targetValue(g.key,g.from)+' → '+targetBoundary(g)+'</strong></p>':'')+
- '<form id="goal-form"><fieldset><legend>목표 선택</legend>'+radio('goalKey',goalOptions(game.state).map(o=>[o.key,o.name+' · '+targetBoundary(o)]),g?.key)+'</fieldset><button class="secondary" type="submit">'+(g?'목표 변경':'목표 저장')+'</button></form></section>';
+ '<form id="goal-form"><fieldset><legend>목표 선택</legend>'+radio('goalKey',goalOptions(game.state,term.months).map(o=>[o.key,o.name+' · '+targetBoundary(o)]),g?.key)+'</fieldset><button class="secondary" type="submit">'+(g?'목표 변경':'목표 저장')+'</button></form></section>';
 }
 function policyPreview(){
  const s=game.state, g=game.context?.goal, term=goalPeriod(game.turn,s);
  const rows=goalForecast(s,term.months), chosen=rows.find(r=>r.move===proposal), held=rows.find(r=>r.move===0);
  const heldMacro=derivedMacro(held.center, s);
- const effects=policyMetrics.map(k=>metrics[k][0]+' '+targetDelta(k,chosen.center[k]-held.center[k])).join(' · ');
+ const effects=policyMetrics.map(k=>metrics[k][0]+' '+targetDelta(k,k==='inflation'?inflationDelta(held.center[k],chosen.center[k]):chosen.center[k]-held.center[k])).join(' · ');
  const market=game.context?.watch??currentWatch(game);
 
  const scenarioCards=rows.map(r=>{
   const c=r.center;
   const m=derivedMacro(c, s);
   const isSelected=r.move===proposal;
-  const moveName=r.move<0?'0.25%p 인하':r.move>0?'0.25%p 인상':'동결 (기준 경로)';
+  const moveName=label(r.move);
   const badgeClass=r.move<0?'badge-cut':r.move>0?'badge-hike':'badge-hold';
 
-  const inflDiff=Number((c.inflation-held.center.inflation).toFixed(2));
+  const inflDiff=inflationDelta(held.center.inflation,c.inflation);
   const gdpDiff=Number((m.gdpForecast-heldMacro.gdpForecast).toFixed(2));
   const gapDiff=Number((m.gdpGap-heldMacro.gdpGap).toFixed(2));
   const debtDiff=Number((c.debt-held.center.debt).toFixed(2));
@@ -4931,7 +5036,7 @@ function policyPreview(){
    +(isSelected?'<span class="sc-selected-tag">총재 제안</span>':'')
    +'</div>'
    +'<div class="sc-metrics-table">'
-   +'<div class="sc-row '+(g?.key==='inflation'?'sc-goal-row':'')+'"><span class="sc-name">소비자물가</span><strong class="sc-val">'+c.inflation.toFixed(2)+'%</strong><span class="sc-delta '+(inflDiff>0?'d-up':inflDiff<0?'d-down':'d-zero')+'">'+(r.move===0?'기준':targetDelta('inflation',inflDiff))+'</span></div>'
+   +'<div class="sc-row '+(g?.key==='inflation'?'sc-goal-row':'')+'"><span class="sc-name">물가상승률</span><strong class="sc-val">'+c.inflation.toFixed(2)+'%</strong><span class="sc-delta '+(inflDiff>0?'d-up':inflDiff<0?'d-down':'d-zero')+'">'+(r.move===0?'기준':targetDelta('inflation',inflDiff))+'</span></div>'
    +'<div class="sc-row '+(g?.key==='growth'?'sc-goal-row':'')+'"><span class="sc-name">성장률 전망</span><strong class="sc-val">'+m.gdpForecast.toFixed(1)+'%</strong><span class="sc-delta '+(gdpDiff>0?'d-up':gdpDiff<0?'d-down':'d-zero')+'">'+(r.move===0?'기준':(gdpDiff>=0?'+':'')+gdpDiff.toFixed(1)+'%p')+'</span></div>'
    +'<div class="sc-row"><span class="sc-name">GDP갭률</span><strong class="sc-val">'+m.gdpGap.toFixed(1)+'%</strong><span class="sc-delta '+(gapDiff>0?'d-up':gapDiff<0?'d-down':'d-zero')+'">'+(r.move===0?'기준':(gapDiff>=0?'+':'')+gapDiff.toFixed(1)+'%p')+'</span></div>'
    +'<div class="sc-row '+(g?.key==='debt'?'sc-goal-row':'')+'"><span class="sc-name">가계신용 증가</span><strong class="sc-val">'+c.debt.toFixed(1)+'%</strong><span class="sc-delta '+(debtDiff>0?'d-up':debtDiff<0?'d-down':'d-zero')+'">'+(r.move===0?'기준':targetDelta('debt',debtDiff))+'</span></div>'
@@ -4942,14 +5047,14 @@ function policyPreview(){
  }).join('');
 
  const matrix=[
-  ['물가','inflation',r=>r.center.inflation.toFixed(2)+'%'],
+  ['물가상승률','inflation',r=>r.center.inflation.toFixed(2)+'%'],
   ['성장 전망','growth',r=>derivedMacro(r.center,s).gdpForecast.toFixed(1)+'%'],
   ['GDP갭','gap',r=>derivedMacro(r.center,s).gdpGap.toFixed(1)+'%'],
   ['가계신용','debt',r=>r.center.debt.toFixed(1)+'%'],
   ['금융위험','stress',r=>r.center.stress.toFixed(0)+'/100'],
  ];
  const rowCells=fn=>rows.map(r=>'<td class="'+(r.move===proposal?'on':'')+'">'+fn(r)+'</td>').join('');
- const table='<table class="projection-table goal-table" aria-label="금리별 경제 전망"><thead><tr><th>전망</th>'+rowCells(r=>r.move<0?'인하':r.move>0?'인상':'동결')+'</tr></thead><tbody>'+matrix.map(([title,k,fn])=>'<tr class="'+(k===g?.key?'priority':'')+'"><th scope="row">'+title+'</th>'+rowCells(fn)+'</tr>').join('')+'</tbody></table>';
+ const table='<table class="projection-table goal-table" aria-label="금리별 경제 전망"><thead><tr><th>기준금리</th>'+rowCells(r=>value('rate',r.rate))+'</tr></thead><tbody>'+matrix.map(([title,k,fn])=>'<tr class="'+(k===g?.key?'priority':'')+'"><th scope="row">'+title+'</th>'+rowCells(fn)+'</tr>').join('')+'</tbody></table>';
  return table+'<details class="more-forecast"><summary>상세 전망 · '+term.label+'</summary><div class="rate-scenarios-grid forecast-choices">'+scenarioCards+'</div>'+
  (g?'<p class="sc-difficulty-note">'+goalDifficulty(g,rows)+'</p>':'')+
  '<div class="sc-summary-box"><p>동결 대비 '+effects+'</p><p>시장 예상 '+value('rate',market.expected)+' · 격차 '+signed(chosen.rate-market.expected)+'%p</p><small>기본 전망은 추가 충격이 없는 경우입니다. 범위는 유가와 수요 충격을 포함합니다.</small></div></details>';
@@ -5035,13 +5140,20 @@ function showBallot(record){
  const modal=document.createElement('dialog');
  modal.className='ballot-scene';
  const votes=record.runoff??record.votes;
- const counts=moves.map(move=>votes.filter(v=>v.vote===move).length);
+ const ballotMoves=availableMoves(record.origin.rate);
+ const counts=ballotMoves.map(move=>votes.filter(v=>v.vote===move).length);
  const adopted=record.proposal===record.change;
+ const voteText=(v,i)=>{
+  const first=record.votes[i].vote;
+  return record.runoff&&first!==v.vote
+   ?'<span class="ballot-shift"><small>'+label(first)+' → </small>'+label(v.vote)+'</span>'
+   :'<span>'+label(v.vote)+'</span>';
+ };
  const portrait=(v,i)=>memberPortrait(i===0?12+['scholar','official','politician'].indexOf(game.background):v.id);
  modal.setAttribute('aria-label','표결 결과');
  modal.innerHTML='<div class="ballot-heading"><div class="eyebrow">'+(record.review?'재의 전 표결':record.runoff?'결선 표결':'표결 결과')+'</div><h2>총재안 '+(adopted?'채택':'미채택')+'</h2></div>'+
- '<div class="ballot-summary">'+counts.map((n,i)=>'<span class="'+(n>=4?'winning':'')+'">'+['인하','동결','인상'][i]+'<b>'+n+'표</b></span>').join('')+'</div>'+
- '<ol class="ballot-roll">'+votes.map((v,i)=>'<li style="--ballot-index:'+i+'">'+portrait(v,i)+'<strong>'+v.name+'</strong><span>'+label(v.vote)+'</span></li>').join('')+'</ol>'+
+ '<div class="ballot-summary" style="--choices:'+counts.length+'">'+counts.map((n,i)=>'<span class="'+(n>=4?'winning':'')+'" aria-label="'+label(ballotMoves[i])+' '+n+'표">'+(ballotMoves[i]===0?'동결':signed(ballotMoves[i])+'%p')+'<b>'+n+'표</b></span>').join('')+'</div>'+
+ '<ol class="ballot-roll">'+votes.map((v,i)=>'<li style="--ballot-index:'+i+'">'+portrait(v,i)+'<strong>'+v.name+'</strong>'+voteText(v,i)+'</li>').join('')+'</ol>'+
  '<div class="ballot-rate">'+(record.review?'재의 후 ':'')+'기준금리 <strong>'+value('rate',record.origin.rate)+' → '+value('rate',record.rate)+'</strong></div>'+
  '<div class="ballot-buttons">'+button('scorecard','성적표',false)+'<form method="dialog"><button class="primary">계속</button></form></div>';
  modal.addEventListener('close',()=>{modal.remove();main.focus();},{once:true});
@@ -5126,9 +5238,9 @@ function getGovernorSpeechData(state,macro,bgKey,prop,goalKey=game.context?.goal
 
  let claimQuote='';
  if(prop>0){
-  claimQuote='“'+goalName+' 목표 달성과 '+focusName+'을 위해 기준금리를 0.25%p 인상할 것을 제안합니다.”';
+  claimQuote='“'+goalName+' 목표 달성과 '+focusName+'을 위해 기준금리를 ' + Math.abs(prop).toFixed(2) + '%p 인상할 것을 제안합니다.”';
  } else if(prop<0){
-  claimQuote='“'+goalName+' 목표 회복과 '+focusName+'을 위해 기준금리를 0.25%p 인하할 것을 제안합니다.”';
+  claimQuote='“'+goalName+' 목표 회복과 '+focusName+'을 위해 기준금리를 ' + Math.abs(prop).toFixed(2) + '%p 인하할 것을 제안합니다.”';
  } else {
   claimQuote='“'+goalName+' 상황과 '+focusName+'을 감안하여 기준금리를 현 '+value('rate',state.rate)+' 수준에서 동결할 것을 제안합니다.”';
  }
@@ -5136,21 +5248,21 @@ function getGovernorSpeechData(state,macro,bgKey,prop,goalKey=game.context?.goal
  let explanation='';
  if(bgKey==='scholar'){
   explanation=prop>0
-   ?'“이번 회의에서 최우선 목표로 ‘'+goalName+'’을 두고, ‘'+focusName+'’ 원칙에 따라 거시 모형과 통계를 점검했습니다. 소비자물가 상승률('+infl+'%)과 기대인플레이션('+exp+'%)이 2% 목표를 웃돌고 있으며, 향후 6개월 물가 경로는 ‘'+fcast+'’으로 예상됩니다. 기대물가 고착화를 막기 위해 선제적으로 0.25%p 인상할 것을 제안합니다.”'
+   ?'“이번 회의에서 최우선 목표로 ‘'+goalName+'’을 두고, ‘'+focusName+'’ 원칙에 따라 거시 모형과 통계를 점검했습니다. 소비자물가 상승률('+infl+'%)과 기대인플레이션('+exp+'%)이 2% 목표를 웃돌고 있으며, 향후 6개월 물가 경로는 ‘'+fcast+'’으로 예상됩니다. 기대물가 고착화를 막기 위해 선제적으로 ' + Math.abs(prop).toFixed(2) + '%p 인상할 것을 제안합니다.”'
    :prop<0
-   ?'“거시경제 모형 분석 결과 ‘'+goalName+'’이 시급하며 ‘'+focusName+'’에 집중해야 합니다. 실질 GDP 성장률 전망('+gdp+'%)과 GDP갭률('+gap+'%)이 잠재생산을 밑돌고 있어, 내수 위축 방어와 성장 하방 위험 완화를 위해 0.25%p 인하를 제안합니다. 향후 6개월 물가 경로는 ‘'+fcast+'’으로 전망합니다.”'
+   ?'“거시경제 모형 분석 결과 ‘'+goalName+'’이 시급하며 ‘'+focusName+'’에 집중해야 합니다. 실질 GDP 성장률 전망('+gdp+'%)과 GDP갭률('+gap+'%)이 잠재생산을 밑돌고 있어, 내수 위축 방어와 성장 하방 위험 완화를 위해 ' + Math.abs(prop).toFixed(2) + '%p 인하를 제안합니다. 향후 6개월 물가 경로는 ‘'+fcast+'’으로 전망합니다.”'
    :'“‘'+goalName+'’과 ‘'+focusName+'’ 관점에서 볼 때, 물가상승률('+infl+'%)과 성장률 전망('+gdp+'%, GDP갭 '+gap+'%) 사이의 상충이 큽니다. 정책 시차와 대외 여건을 확인하기 위해 이번 회의는 동결하고, 향후 6개월 물가는 ‘'+fcast+'’ 경로를 점검하겠습니다.”';
  } else if(bgKey==='official'){
   explanation=prop>0
-   ?'“정책 조율과 시장 안정 관점에서 ‘'+goalName+'’ 달성을 최우선으로 삼았습니다. 원/달러 환율('+fxNum+'원)과 금융위험 지수('+stress+'점)가 상승하는 가운데 ‘'+focusName+'’에 만전을 기해야 합니다. 6개월 물가 ‘'+fcast+'’ 경로에 대비해 0.25%p 인상으로 대외 신인도를 지키고자 합니다.”'
+   ?'“정책 조율과 시장 안정 관점에서 ‘'+goalName+'’ 달성을 최우선으로 삼았습니다. 원/달러 환율('+fxNum+'원)과 금융위험 지수('+stress+'점)가 상승하는 가운데 ‘'+focusName+'’에 만전을 기해야 합니다. 6개월 물가 ‘'+fcast+'’ 경로에 대비해 ' + Math.abs(prop).toFixed(2) + '%p 인상으로 대외 신인도를 지키고자 합니다.”'
    :prop<0
-   ?'“‘'+goalName+'’ 지원과 ‘'+focusName+'’을 위해 재정과 통화정책의 정밀한 조합이 요구됩니다. 내수 소비와 기업 자금조달 여건을 개선하고 연착륙을 돕기 위해 0.25%p 인하를 제안합니다. 향후 6개월 물가 흐름은 ‘'+fcast+'’으로 평가합니다.”'
+   ?'“‘'+goalName+'’ 지원과 ‘'+focusName+'’을 위해 재정과 통화정책의 정밀한 조합이 요구됩니다. 내수 소비와 기업 자금조달 여건을 개선하고 연착륙을 돕기 위해 ' + Math.abs(prop).toFixed(2) + '%p 인하를 제안합니다. 향후 6개월 물가 흐름은 ‘'+fcast+'’으로 평가합니다.”'
    :'“환율('+fxNum+'원), 가계부채('+debt+'%), 대외 금리차가 얽힌 복합 국면에서 ‘'+goalName+'’의 안착을 위해 기준금리를 동결합니다. ‘'+focusName+'’을 점검하며 6개월 물가 ‘'+fcast+'’ 경로를 면밀히 모니터링하겠습니다.”';
  } else {
   explanation=prop>0
-   ?'“국민 생활 안정과 ‘'+goalName+'’을 위해 ‘'+focusName+'’에 단호히 대응해야 합니다. 소비자물가('+infl+'%) 부담이 취약계층의 실질소득을 잠식하고 있으므로 고통을 감내하더라도 0.25%p 인상해야 합니다. 6개월 물가 ‘'+fcast+'’ 추세를 조기에 꺾겠습니다.”'
+   ?'“국민 생활 안정과 ‘'+goalName+'’을 위해 ‘'+focusName+'’에 단호히 대응해야 합니다. 소비자물가('+infl+'%) 부담이 취약계층의 실질소득을 잠식하고 있으므로 고통을 감내하더라도 ' + Math.abs(prop).toFixed(2) + '%p 인상해야 합니다. 6개월 물가 ‘'+fcast+'’ 추세를 조기에 꺾겠습니다.”'
    :prop<0
-   ?'“고금리로 인한 서민·자영업자 원리금 상환 부담이 한계입니다. ‘'+goalName+'’ 회복과 ‘'+focusName+'’을 위해 전격적으로 0.25%p 인하해 민생의 숨통을 틔워야 합니다. 향후 6개월 물가는 ‘'+fcast+'’ 안정될 것으로 전망합니다.”'
+   ?'“고금리로 인한 서민·자영업자 원리금 상환 부담이 한계입니다. ‘'+goalName+'’ 회복과 ‘'+focusName+'’을 위해 전격적으로 ' + Math.abs(prop).toFixed(2) + '%p 인하해 민생의 숨통을 틔워야 합니다. 향후 6개월 물가는 ‘'+fcast+'’ 안정될 것으로 전망합니다.”'
    :'“물가고와 이자 부담 사이에서 국민의 삶을 지키기 위해 ‘'+goalName+'’의 균형을 잡고자 합니다. ‘'+focusName+'’을 고려해 이번 회의는 동결하고 민생 경제의 추이를 신중하게 지켜보겠습니다.”';
  }
 
@@ -5178,23 +5290,23 @@ function getMemberSpeechData(member,opinion,state,macro,prop=proposal){
   claimQuote='“총재께서 제안하신 '+label(prop)+' 안에 찬성합니다. '+opinion.reason+' 측면에서 이번 회의는 '+label(vote)+'이(가) 타당합니다.”';
  } else if(isHike){
   if(member.id===0||member.id===6){
-   claimQuote='“총재의 '+label(prop)+' 제안에도 불구하고 물가 안정과 기대인플레이션 안착을 위해 기준금리를 0.25%p 인상해야 합니다.”';
+   claimQuote='“총재의 '+label(prop)+' 제안에도 불구하고 물가 안정과 기대인플레이션 안착을 위해 기준금리를 ' + Math.abs(vote).toFixed(2) + '%p 인상해야 합니다.”';
   } else if(member.id===3||member.id===10){
-   claimQuote='“총재의 '+label(prop)+' 제안에도 불구하고 원화값 급락과 수입물가 전이 위험을 막기 위해 기준금리를 0.25%p 인상해야 합니다.”';
+   claimQuote='“총재의 '+label(prop)+' 제안에도 불구하고 원화값 급락과 수입물가 전이 위험을 막기 위해 기준금리를 ' + Math.abs(vote).toFixed(2) + '%p 인상해야 합니다.”';
   } else if(member.id===2||member.id===9){
-   claimQuote='“총재의 '+label(prop)+' 제안에도 불구하고 가계부채 누증과 자산시장 불균형을 차단하기 위해 기준금리를 0.25%p 인상해야 합니다.”';
+   claimQuote='“총재의 '+label(prop)+' 제안에도 불구하고 가계부채 누증과 자산시장 불균형을 차단하기 위해 기준금리를 ' + Math.abs(vote).toFixed(2) + '%p 인상해야 합니다.”';
   } else {
-   claimQuote='“총재의 '+label(prop)+' 제안 취지와 달리 물가 오름세와 대외 불확실성에 선제 대응하여 기준금리를 0.25%p 인상해야 합니다.”';
+   claimQuote='“총재의 '+label(prop)+' 제안 취지와 달리 물가 오름세와 대외 불확실성에 선제 대응하여 기준금리를 ' + Math.abs(vote).toFixed(2) + '%p 인상해야 합니다.”';
   }
  } else if(isCut){
   if(member.id===1||member.id===11){
-   claimQuote='“총재의 '+label(prop)+' 제안보다 내수 침체 방어와 고용·취약계층 보호를 위해 기준금리를 0.25%p 인하해야 합니다.”';
+   claimQuote='“총재의 '+label(prop)+' 제안보다 내수 침체 방어와 고용·취약계층 보호를 위해 기준금리를 ' + Math.abs(vote).toFixed(2) + '%p 인하해야 합니다.”';
   } else if(member.id===7){
-   claimQuote='“총재의 '+label(prop)+' 제안보다 차주의 원리금 상환 부담을 덜고 민간소비를 살리기 위해 기준금리를 0.25%p 인하해야 합니다.”';
+   claimQuote='“총재의 '+label(prop)+' 제안보다 차주의 원리금 상환 부담을 덜고 민간소비를 살리기 위해 기준금리를 ' + Math.abs(vote).toFixed(2) + '%p 인하해야 합니다.”';
   } else if(member.id===8){
-   claimQuote='“총재의 '+label(prop)+' 제안보다 기업 설비투자와 잠재성장률 회복을 뒷받침하기 위해 기준금리를 0.25%p 인하해야 합니다.”';
+   claimQuote='“총재의 '+label(prop)+' 제안보다 기업 설비투자와 잠재성장률 회복을 뒷받침하기 위해 기준금리를 ' + Math.abs(vote).toFixed(2) + '%p 인하해야 합니다.”';
   } else {
-   claimQuote='“총재의 '+label(prop)+' 제안과 달리 성장세 둔화와 마이너스 GDP갭에 대응하여 기준금리를 0.25%p 인하해야 합니다.”';
+   claimQuote='“총재의 '+label(prop)+' 제안과 달리 성장세 둔화와 마이너스 GDP갭에 대응하여 기준금리를 ' + Math.abs(vote).toFixed(2) + '%p 인하해야 합니다.”';
   }
  } else {
   if(member.id===2||member.id===9){
@@ -5215,12 +5327,12 @@ function getMemberSpeechData(member,opinion,state,macro,prop=proposal){
   switch(member.id){
    case 0:
     explanation=isHike
-     ?'“'+principle+'” 원칙에 따릅니다. 소비자물가 상승률이 '+infl+'%이고 기대인플레이션도 '+exp+'%로 목표치(2.0%)를 웃돌고 있습니다. 기대물가가 굳어지면 나중에 더 큰 폭의 긴축 비용을 치러야 하므로, 이번 회의에서 선제적으로 0.25%p 인상해야 합니다.'
+     ?'“'+principle+'” 원칙에 따릅니다. 소비자물가 상승률이 '+infl+'%이고 기대인플레이션도 '+exp+'%로 목표치(2.0%)를 웃돌고 있습니다. 기대물가가 굳어지면 나중에 더 큰 폭의 긴축 비용을 치러야 하므로, 이번 회의에서 선제적으로 ' + Math.abs(vote).toFixed(2) + '%p 인상해야 합니다.'
      :'“'+principle+'” 원칙에 따라 물가를 보고 있습니다. 현재 물가상승률('+infl+'%)이 점차 안정 범위에 근접하고 있어, 기존 긴축의 물가 둔화 효과를 조금 더 확인하며 동결하는 것이 적절합니다.';
     break;
    case 1:
     explanation=isCut
-     ?'“'+principle+'” 원칙을 견지합니다. 실질 GDP 성장률 전망이 '+gdp+'%에 그치고 GDP갭률도 '+gap+'%로 마이너스 상태입니다. 고금리 장기화로 자영업자와 청년층 일자리가 위축되고 내수가 얼어붙고 있어, 신속한 0.25%p 인하로 숨통을 틔워야 합니다.'
+     ?'“'+principle+'” 원칙을 견지합니다. 실질 GDP 성장률 전망이 '+gdp+'%에 그치고 GDP갭률도 '+gap+'%로 마이너스 상태입니다. 고금리 장기화로 자영업자와 청년층 일자리가 위축되고 내수가 얼어붙고 있어, 신속한 ' + Math.abs(vote).toFixed(2) + '%p 인하로 숨통을 틔워야 합니다.'
      :'“'+principle+'” 입장에서 고용과 내수를 살피고 있습니다. 성장률 전망('+gdp+'%)이 둔화되고 있으나 물가('+infl+'%)와 환율('+fxNum+'원) 불안이 남아있는 상황에서 섣부른 인하는 서민 부담을 키울 수 있어 일단 동결하고 지표를 관찰해야 합니다.';
     break;
    case 2:
@@ -5230,49 +5342,49 @@ function getMemberSpeechData(member,opinion,state,macro,prop=proposal){
     break;
    case 3:
     explanation=isHike
-     ?'“'+principle+'” 원칙을 가장 무겁게 봅니다. 현재 원/달러 환율이 '+fxNum+'원대까지 상승하여 수입물가와 외채 조달비용을 끌어올리고 있습니다. 대외 금리차와 환율 변동성을 방치하면 금융 불안으로 번질 수 있어 이번 회의에서 0.25%p 인상으로 원화가치를 방어해야 합니다.'
+     ?'“'+principle+'” 원칙을 가장 무겁게 봅니다. 현재 원/달러 환율이 '+fxNum+'원대까지 상승하여 수입물가와 외채 조달비용을 끌어올리고 있습니다. 대외 금리차와 환율 변동성을 방치하면 금융 불안으로 번질 수 있어 이번 회의에서 ' + Math.abs(vote).toFixed(2) + '%p 인상으로 원화가치를 방어해야 합니다.'
      :'“'+principle+'” 측면에서 외환시장 동향을 점검하고 있습니다. 환율('+fxNum+'원) 변동성이 높지만 주요국 통화정책 전환 기대와 외환보유액을 고려할 때, 성급한 금리 변동보다는 시장 개입과 거시 지표 추이를 지켜보며 동결하는 것이 타당합니다.';
     break;
    case 4:
     explanation=isHold
      ?'“'+principle+'” 판단을 적용했습니다. 현재 물가상승률('+infl+'%)과 성장률 전망('+gdp+'%, GDP갭 '+gap+'%)이 서로 엇갈리는 복합 국면입니다. 추가 긴축은 설비투자를 꺾고 조기 완화는 물가를 자극하므로, 균형을 잡고 상황을 점검하는 동결이 가장 합리적인 선택입니다.'
      :isHike
-     ?'물가('+infl+'%) 상승세가 산업 전반의 원가 부담과 기대심리로 번지는 것을 막기 위해 선제적으로 금리를 0.25%p 인상해야 합니다.'
-     :'제조업 가동률과 기업 설비투자가 위축되고 있으므로 금리를 0.25%p 인하해 산업 경쟁력과 경제 활력을 지지해야 합니다.';
+     ?'물가('+infl+'%) 상승세가 산업 전반의 원가 부담과 기대심리로 번지는 것을 막기 위해 선제적으로 금리를 ' + Math.abs(vote).toFixed(2) + '%p 인상해야 합니다.'
+     :'제조업 가동률과 기업 설비투자가 위축되고 있으므로 금리를 ' + Math.abs(vote).toFixed(2) + '%p 인하해 산업 경쟁력과 경제 활력을 지지해야 합니다.';
     break;
    case 5:
     explanation=isHike
-     ?'“'+principle+'” 원칙을 숙고했습니다. 과거 단행된 금리 인상의 파급 효과가 나타나고 있으나 기대인플레이션('+exp+'%)이 여전히 높습니다. 중앙은행의 물가안정 신뢰를 지키고 중기적 정책 여력을 선제적으로 확보하기 위해 추가 0.25%p 인상이 불가피합니다.'
+     ?'“'+principle+'” 원칙을 숙고했습니다. 과거 단행된 금리 인상의 파급 효과가 나타나고 있으나 기대인플레이션('+exp+'%)이 여전히 높습니다. 중앙은행의 물가안정 신뢰를 지키고 중기적 정책 여력을 선제적으로 확보하기 위해 추가 ' + Math.abs(vote).toFixed(2) + '%p 인상이 불가피합니다.'
      :'“'+principle+'” 관점에서 볼 때, 지금까지 누적된 긴축 효과가 향후 수개월간 시차를 두고 실물경제에 반영될 것입니다. 정책 시차를 감안하지 않은 추가 조치는 과잉 긴축이 될 수 있으므로 이번 회의는 동결하고 파급 효과를 평가해야 합니다.';
     break;
    case 6:
     explanation=isHike
-     ?'“'+principle+'” 원칙에 따라 채권시장과 인플레이션 리스크를 봅니다. 기대물가('+exp+'%)가 안착되지 않으면 시장금리와 자금조달 비용이 왜곡됩니다. 채권시장에 단호한 물가안정 신호를 주기 위해 선제적 0.25%p 금리 인상이 필수적입니다.'
+     ?'“'+principle+'” 원칙에 따라 채권시장과 인플레이션 리스크를 봅니다. 기대물가('+exp+'%)가 안착되지 않으면 시장금리와 자금조달 비용이 왜곡됩니다. 채권시장에 단호한 물가안정 신호를 주기 위해 선제적 ' + Math.abs(vote).toFixed(2) + '%p 금리 인상이 필수적입니다.'
      :'인플레이션 압력('+infl+'%)을 주시하되, 시중 유동성과 채권시장 안정성을 고려하여 이번에는 금리를 현 수준에서 동결하고 시장 반응을 지켜보고자 합니다.';
     break;
    case 7:
     explanation=isCut
-     ?'“'+principle+'” 원칙을 최우선합니다. 가계대출 금리가 높은 상황에서 서민·취약차주의 원리금 상환 부담이 한계에 달해 민간소비가 얼어붙고 있습니다. 금리를 0.25%p 낮춰 실질 가처분소득을 보전하고 내수 침체 악순환을 끊어야 합니다.'
+     ?'“'+principle+'” 원칙을 최우선합니다. 가계대출 금리가 높은 상황에서 서민·취약차주의 원리금 상환 부담이 한계에 달해 민간소비가 얼어붙고 있습니다. 금리를 ' + Math.abs(vote).toFixed(2) + '%p 낮춰 실질 가처분소득을 보전하고 내수 침체 악순환을 끊어야 합니다.'
      :'차주들의 원리금 상환 부담을 깊이 우려하고 있습니다. 다만 물가('+infl+'%)와 환율('+fxNum+'원) 지표가 여전히 불안하므로, 당장은 금리를 동결하되 향후 물가가 안정되는 대로 신속히 완화 기조로 전환해야 합니다.';
     break;
    case 8:
     explanation=isCut
-     ?'“'+principle+'” 입장에서 국가 경제의 미래를 걱정합니다. 고금리로 인해 기업의 R&D와 설비투자 계획이 연쇄 축소되고 있습니다. 잠재성장률이 훼손되기 전에 선제적인 0.25%p 금리 인하로 장기 성장 기반을 마련해야 합니다.'
+     ?'“'+principle+'” 입장에서 국가 경제의 미래를 걱정합니다. 고금리로 인해 기업의 R&D와 설비투자 계획이 연쇄 축소되고 있습니다. 잠재성장률이 훼손되기 전에 선제적인 ' + Math.abs(vote).toFixed(2) + '%p 금리 인하로 장기 성장 기반을 마련해야 합니다.'
      :'기업의 장기 투자 여력을 점검하고 있습니다. 물가('+infl+'%)와 대외 리스크가 남아있는 현시점에서는 섣부른 변동보다는 금리를 동결하고 거시 안정성을 유지하는 것이 기업 경영 계획 수립에 더 유리합니다.';
     break;
    case 9:
     explanation=isCut
-     ?'“'+principle+'” 원칙에 따릅니다. 금융위험 지수가 '+stress+'점으로 경계 수준이며 한계기업의 부실 위험이 커지고 있습니다. 자금시장 경색이 시스템 리스크로 비화하기 전에 선제적인 0.25%p 금리 인하와 유동성 지원이 병행되어야 합니다.'
+     ?'“'+principle+'” 원칙에 따릅니다. 금융위험 지수가 '+stress+'점으로 경계 수준이며 한계기업의 부실 위험이 커지고 있습니다. 자금시장 경색이 시스템 리스크로 비화하기 전에 선제적인 ' + Math.abs(vote).toFixed(2) + '%p 금리 인하와 유동성 지원이 병행되어야 합니다.'
      :'“'+principle+'” 관점에서 금융시장 상황을 진단했습니다. 금융위험 지수('+stress+'점)가 높지만, 단순 금리 인하보다는 미시적 유동성 조치로 대응하면서 기준금리는 동결하여 정책 효과를 분리 검증해야 합니다.';
     break;
    case 10:
     explanation=isHike
-     ?'“'+principle+'” 입장을 강조합니다. 원/달러 환율이 '+fxNum+'원까지 치솟아 수입물가를 자극하고 있습니다. 글로벌 에너지 가격과 주요국 금리 환경을 볼 때, 환율발 물가 전이 위험을 차단하기 위한 0.25%p 금리 인상이 시급합니다.'
+     ?'“'+principle+'” 입장을 강조합니다. 원/달러 환율이 '+fxNum+'원까지 치솟아 수입물가를 자극하고 있습니다. 글로벌 에너지 가격과 주요국 금리 환경을 볼 때, 환율발 물가 전이 위험을 차단하기 위한 ' + Math.abs(vote).toFixed(2) + '%p 금리 인상이 시급합니다.'
      :'유가와 환율('+fxNum+'원) 추이를 엄밀히 살피고 있습니다. 대외 충격이 점진적으로 완화될 가능성이 있으므로 이번 회의에서는 금리를 동결하고 국제금융시장 흐름을 추가 확인하는 것이 합당합니다.';
     break;
    case 11:
     explanation=isCut
-     ?'“'+principle+'” 원칙을 대변합니다. 지방 중소기업들의 대출 이자 부담이 가중되고 공장 가동률과 지역 고용이 급격히 악화되고 있습니다. 지역경제가 무너지지 않도록 금리를 0.25%p 인하해 숨통을 틔워주어야 합니다.'
+     ?'“'+principle+'” 원칙을 대변합니다. 지방 중소기업들의 대출 이자 부담이 가중되고 공장 가동률과 지역 고용이 급격히 악화되고 있습니다. 지역경제가 무너지지 않도록 금리를 ' + Math.abs(vote).toFixed(2) + '%p 인하해 숨통을 틔워주어야 합니다.'
      :'지역 상권과 중소기업의 고통을 절감하고 있습니다. 다만 물가 오름세('+infl+'%)가 서민 생활물가에 미칠 악영향을 고려하여, 이번 회의는 동결로 인내하고 민생 대책과의 정책 공조를 모색해야 합니다.';
     break;
    default:
@@ -5320,7 +5432,7 @@ function councilSpeechTurnPanel(cue=''){
 
  if(safeIdx===0){
   const currentGoalKey=game.context?.goal?.key??selectedGoalKey??'inflation';
-  const goalOpts=goalOptions(s);
+  const goalOpts=goalOptions(s,goalPeriod(game.turn,s).months);
   const govSpeech=getGovernorSpeechData(s,macro,game.background??'scholar',proposal,currentGoalKey,focus,forecast);
   const govBadgeClass=proposal>0?'badge-hike':proposal<0?'badge-cut':'badge-hold';
   const govVoteType=proposal>0?'hike':proposal<0?'cut':'hold';
@@ -5339,11 +5451,9 @@ function councilSpeechTurnPanel(cue=''){
    +'<div class="gov-deck-card gov-proposal-selector">'
    +'<div class="deck-card-title"><span class="card-num">2</span> 기준금리 제안</div>'
    +'<div class="gov-choice-group">'
-   +'<button type="button" class="gov-opt-btn cut '+(proposal===-0.25?'active cut':'')+'" data-action="gov-propose--0.25"><strong>0.25%p 인하</strong><small>'+value('rate',s.rate-0.25)+'</small></button>'
-   +'<button type="button" class="gov-opt-btn hold '+(proposal===0?'active hold':'')+'" data-action="gov-propose-0"><strong>동결</strong><small>'+value('rate',s.rate)+'</small></button>'
-   +'<button type="button" class="gov-opt-btn hike '+(proposal===0.25?'active hike':'')+'" data-action="gov-propose-0.25"><strong>0.25%p 인상</strong><small>'+value('rate',s.rate+0.25)+'</small></button>'
+   +availableMoves(s.rate).map(m=>'<button type="button" class="gov-opt-btn '+(m<0?'cut':m>0?'hike':'hold')+(proposal===m?' active':'')+'" aria-pressed="'+(proposal===m)+'" data-action="gov-propose-'+m+'"><strong>'+label(m)+'</strong><small>'+value('rate',s.rate+m)+'</small></button>').join('')
    +'</div>'
-   +'<div class="gov-card-subtext"><button type="button" class="btn-subtext-link" data-action="step-2" title="3대 시나리오 상세 전망 비교표 보기">금리별 전망 비교</button></div>'
+   +'<div class="gov-card-subtext"><button type="button" class="btn-subtext-link" data-action="step-2" title="금리별 상세 전망 보기">금리별 전망 비교</button></div>'
    +'</div>'
    +'<div class="gov-deck-card">'
    +'<div class="deck-card-title"><span class="card-num">3</span> 제시할 핵심 근거</div>'
@@ -5543,7 +5653,7 @@ function meeting(){
  const controls=meetingStep===1?'':'<div class="stage-actions">'+(meetingStep>0?stepButton(meetingStep-1,'이전'):'')+(meetingStep<4?stepButton(meetingStep+1,meetingSteps[meetingStep+1]+' →'):'<button type="button" class="primary btn-proceed-vote" data-action="proceed-to-vote">최종 표결</button>')+'</div>';
  const shortcuts=meetingStep===2&&game.turn>0?'<div class="stage-actions">'+stepButton(4,'위원과 논의')+'<button type="button" class="primary btn-proceed-vote" data-action="proceed-to-vote">최종 표결</button></div>':'';
  const prediction='<fieldset class="guess"><legend>6개월 뒤 물가상승률은?</legend>'+radio('forecast',[['하락','하락'],['보합','보합'],['상승','상승']],forecast)+'</fieldset>';
- const proposalOptions=moves.filter(x=>s.rate+x>=0&&s.rate+x<=10).map(x=>[x,(x<0?'인하':x>0?'인상':'동결')+'<strong>'+value('rate',s.rate+x)+'</strong>']);
+ const proposalOptions=availableMoves(s.rate).map(x=>[x,'<span>'+(x<0?'인하':x>0?'인상':'동결')+'</span><strong>'+value('rate',s.rate+x)+'</strong><small>'+(x?signed(x)+'%p':'유지')+'</small>']);
  const grounds='<fieldset><legend>설득 근거</legend>'+radio('focus',Object.entries(briefs),focus)+'</fieldset>';
  const dossier=meetingStep===0?'<details class="council-report"><summary>경제 보고서</summary>'+newspaperAgenda()+goalOutcome(game.records.at(-1))+indicators(s)+watchForecastPanel(game.context?.watch??currentWatch(game),null,true)+'</details>':'';
  return '<section class="council-scene step-'+meetingStep+'"><header class="council-title"><div><div class="eyebrow">'+dates[game.turn]+' · 금융통화위원회</div><h1>금통위 회의실</h1></div><p>기준금리 <strong>'+value('rate',s.rate)+'</strong></p></header>'+councilSeats()+
@@ -5552,7 +5662,7 @@ function meeting(){
  panel(1,goalPanel())+
  '<form id="decision" class="panel decision-desk">'+
  (!required?'<div class="goal-warning" style="display:none"><h2>먼저 이번 회의의 목표를 정하세요</h2></div>':'')+
- panel(2,'<div class="agenda-deck-notice">'+(required?'<p class="goal-number">'+metrics[required.key][0]+' 목표 <strong>'+targetBoundary(required)+'</strong></p>':'')+'</div><fieldset class="rate-choice"><legend>금리 제안</legend>'+radio('proposal',proposalOptions,proposal)+'</fieldset><div id="policy-preview" aria-live="polite">'+policyPreview()+'</div>'+prediction)+
+ panel(2,'<div class="agenda-deck-notice">'+(required?'<p class="goal-number">'+metrics[required.key][0]+' 목표 <strong>'+targetBoundary(required)+'</strong></p>':'')+'</div><fieldset class="rate-choice" style="--choices:'+proposalOptions.length+'"><legend>금리 제안</legend>'+radio('proposal',proposalOptions,proposal)+'</fieldset><div id="policy-preview" aria-live="polite">'+policyPreview()+'</div>'+prediction)+
  panel(4,grounds)+
  '<button type="submit" style="display:none" aria-hidden="true"></button>'+
  '</form>'+
@@ -5563,12 +5673,12 @@ function comparison(r){
  const alt=compare(r,alternative);
  const a=actual.at(-1), b=alt.at(-1);
  const unit=metrics[metric][1]==='%'?'%p':metrics[metric][1];
- return '<section class="panel"><div class="eyebrow">평행세계</div><h2>같은 충격, 다른 결정</h2><p class="muted">두 경로는 같은 외부 충격을 받고 각 금리를 6개월간 유지합니다. 이후 회의 결정은 반영하지 않습니다.</p><div class="row"><label>비교 결정 <select id="alternative">'+moves.map(d=>'<option value="'+d+'" '+(d===alternative?'selected':'')+'>'+label(d)+'</option>').join('')+'</select></label><label>지표 <select id="metric-select">'+Object.keys(metrics).map(k=>'<option value="'+k+'" '+(k===metric?'selected':'')+'>'+metrics[k][0]+'</option>').join('')+'</select></label></div>'+chart(metric,[actual,alt])+'<div class="key"><span>의결 금리 유지 '+value(metric,a[metric])+'</span><span style="color:#376781">비교 금리 유지 '+value(metric,b[metric])+'</span></div><p class="muted">비교 금리 경로 − 의결 금리 경로 · 1개월 '+signed(alt[1][metric]-actual[1][metric])+' '+unit+' · 2개월 '+signed(alt[2][metric]-actual[2][metric])+' '+unit+' · 6개월 '+signed(b[metric]-a[metric])+' '+unit+'</p></section>';
+ return '<section class="panel"><div class="eyebrow">평행세계</div><h2>같은 충격, 다른 결정</h2><p class="muted">두 경로는 같은 외부 충격을 받고 각 금리를 6개월간 유지합니다. 이후 회의 결정은 반영하지 않습니다.</p><div class="row"><label>비교 결정 <select id="alternative">'+availableMoves(r.origin.rate).map(d=>'<option value="'+d+'" '+(d===alternative?'selected':'')+'>'+label(d)+'</option>').join('')+'</select></label><label>지표 <select id="metric-select">'+Object.keys(metrics).map(k=>'<option value="'+k+'" '+(k===metric?'selected':'')+'>'+metrics[k][0]+'</option>').join('')+'</select></label></div>'+chart(metric,[actual,alt])+'<div class="key"><span>의결 금리 유지 '+value(metric,a[metric])+'</span><span style="color:#376781">비교 금리 유지 '+value(metric,b[metric])+'</span></div><p class="muted">비교 금리 경로 − 의결 금리 경로 · 1개월 '+signed(alt[1][metric]-actual[1][metric])+' '+unit+' · 2개월 '+signed(alt[2][metric]-actual[2][metric])+' '+unit+' · 6개월 '+signed(b[metric]-a[metric])+' '+unit+'</p></section>';
 }
 const difference=(k,a,b)=>signed(a[k]-b[k])+(metrics[k][1]==='%'?'%p':metrics[k][1]==='/100'?'/100':metrics[k][1]);
 function result(){
  const r=game.records.at(-1), o=r.origin;
- const {actual:s,held,shocks}=meetingImpact(r);
+ const s=game.state, {held,shocks}=meetingImpact(r);
  const withoutShocks=project(o,r.rate,shocks.map(e=>({...calm,sensitivity:e.sensitivity}))).at(-1);
  const months=r.endMonth-o.month;
  const changes=['inflation','growth','fx','stress','consumption','investment','debt'];
@@ -5576,18 +5686,18 @@ function result(){
  const macroS=derivedMacro(s,o);
 
  const resultDashboard='<div class="summary-figures">'+[
- ['물가',value('inflation',s.inflation),scoreChange('inflation',o.inflation,s.inflation)],
+ ['물가상승률',value('inflation',s.inflation),scoreChange('inflation',o.inflation,s.inflation)],
  ['성장 전망',macroS.gdpForecast.toFixed(1)+'%',signed(macroS.gdpForecast-macroO.gdpForecast)+'%p'],
  ['환율',Math.round(s.fx).toLocaleString('ko-KR')+'원',scoreChange('fx',o.fx,s.fx)],
  ['금융위험',s.stress.toFixed(0)+'/100',scoreChange('stress',o.stress,s.stress)]
  ].map(([name,val,diff])=>'<div><span>'+name+'</span><strong>'+val+'</strong><small>'+diff+'</small></div>').join('')+'</div>';
- return cityReport(game)+'<div class="eyebrow">'+r.date+' · '+(r.proposal===r.change?'총재안 채택':'총재안 미채택')+'</div><h1>기준금리 '+value('rate',r.rate)+'</h1>'+resultDashboard+goalOutcome(r)+'<div class="advance-action">'+button('next','신문 1면 보기')+'</div><details class="disclosure result-details"><summary>시장 반응과 표결 기록</summary>'+marketPanel(r)+watchAfter(r)+debateRecord(r)+'<div class="grid"><section class="panel"><h2>표결 기록</h2><table class="table"><thead><tr><th>위원</th><th>최초</th><th>최종</th>'+(r.runoff?'<th>결선</th>':'')+'</tr></thead><tbody>'+r.votes.map((v,i)=>'<tr><td>'+v.name+'</td><td>'+label(v.initial??v.vote)+'</td><td>'+label(v.vote)+'</td>'+(r.runoff?'<td>'+label(r.runoff[i].vote)+'</td>':'')+'</tr>').join('')+'</tbody></table><p class="muted">일곱 위원 중 과반이 찬성한 안으로 의결합니다. 과반이 없을 때는 득표 상위 두 안의 게임 내 결선을 사용합니다.</p></section><section class="panel"><h2>'+months+'개월 뒤 상세 지표</h2><table class="table impact-table"><thead><tr><th scope="col">지표</th><th>회의 전</th><th>결과</th><th>동결 대비</th><th>무충격 대비</th></tr></thead><tbody>'+changes.map(k=>'<tr><th scope="row">'+metrics[k][0]+'</th><td>'+value(k,o[k])+'</td><td>'+value(k,s[k])+'</td><td>'+difference(k,s,held)+'</td><td>'+difference(k,s,withoutShocks)+'</td></tr>').join('')+'</tbody></table><p class="muted">동결 대비는 이번 회의의 결정 효과입니다. 무충격 대비는 같은 금리에서 외부 충격을 빼고 비교한 값입니다. 두 차이는 상호작용을 포함합니다.</p><p>경기를 자극하거나 누르지 않는 모형 금리와의 차이 '+signed(r.rate-neutralRate)+'%p · 기존 금리 수준과 금융 여건은 다음 달에도 영향을 줍니다.</p></section></div>'+priorPolicy(r)+(r.poll?politicalReport(r.poll,'국민 평가 · 정책 신뢰 '+r.market.trust+'/100'):'')+'<div id="comparison">'+comparison(r)+'</div></details>';
+ return cityReport(game)+'<div class="eyebrow">'+r.date+' · '+(r.proposal===r.change?'총재안 채택':'총재안 미채택')+' · '+months+'개월 뒤'+'</div><h1>기준금리 '+value('rate',r.rate)+'</h1>'+resultDashboard+goalOutcome(r)+'<div class="advance-action">'+button('next','신문 1면 보기')+'</div><details class="disclosure result-details"><summary>시장 반응과 표결 기록</summary>'+marketPanel(r)+watchAfter(r)+debateRecord(r)+'<div class="grid"><section class="panel"><h2>표결 기록</h2><table class="table"><thead><tr><th>위원</th><th>최초</th><th>최종</th>'+(r.runoff?'<th>결선</th>':'')+'</tr></thead><tbody>'+r.votes.map((v,i)=>'<tr><td>'+v.name+'</td><td>'+label(v.initial??v.vote)+'</td><td>'+label(v.vote)+'</td>'+(r.runoff?'<td>'+label(r.runoff[i].vote)+'</td>':'')+'</tr>').join('')+'</tbody></table><p class="muted">일곱 위원 중 과반이 찬성한 안으로 의결합니다. 과반이 없을 때는 득표 상위 두 안의 게임 내 결선을 사용합니다.</p></section><section class="panel"><h2>'+months+'개월 뒤 상세 지표</h2><table class="table impact-table"><thead><tr><th scope="col">지표</th><th>회의 전</th><th>결과</th><th>동결 대비</th><th>무충격 대비</th></tr></thead><tbody>'+changes.map(k=>'<tr><th scope="row">'+metrics[k][0]+'</th><td>'+value(k,o[k])+'</td><td>'+value(k,s[k])+'</td><td>'+difference(k,s,held)+'</td><td>'+difference(k,s,withoutShocks)+'</td></tr>').join('')+'</tbody></table><p class="muted">동결 대비는 이번 회의의 결정 효과입니다. 무충격 대비는 같은 금리에서 외부 충격을 빼고 비교한 값입니다. 두 차이는 상호작용을 포함합니다.</p><p>경기를 자극하거나 누르지 않는 모형 금리와의 차이 '+signed(r.rate-neutralRate)+'%p · 기존 금리 수준과 금융 여건은 다음 달에도 영향을 줍니다.</p></section></div>'+priorPolicy(r)+(r.poll?politicalReport(r.poll,'국민 평가 · 정책 신뢰 '+r.market.trust+'/100'):'')+'<div id="comparison">'+comparison(r)+'</div></details>';
 }
 function log(){
  return '<section class="panel"><div class="eyebrow">총재실 기록</div><h2>정책 일지</h2>'+(game.records.length?'<table class="table"><thead><tr><th>회의</th><th>제안</th><th>의결 금리</th><th>물가 전망</th></tr></thead><tbody>'+game.records.map(r=>'<tr><td>'+r.date+'</td><td>'+label(r.proposal)+'</td><td>'+value('rate',r.rate)+'</td><td>'+r.forecast+'</td></tr>').join('')+'</tbody></table>':'<p>첫 회의가 끝나면 이곳에 정책 기록이 쌓입니다.</p>')+'<p class="muted">재현 시드 '+game.seed+'</p></section>';
 }
 function model(){
- const guide='<section class="panel play-guide"><h1>게임 방법</h1><h2>빠른 임기</h2><p>금리를 직접 결정하세요. 물가를 2% 근처로 유지하고 성장과 금융 안정, 지지율을 지키세요.</p><h2>정규 임기 · 오늘의 도전</h2><ol><li>총재와 시나리오를 고르세요.</li><li>취임 기자회견에서 세 질문에 답하세요.</li><li>목표와 금리를 정하고 위원을 설득하세요. 과반은 4표입니다.</li><li>표결 뒤 기자회견을 열고 신문에서 결과를 확인하세요.</li><li>8번의 결정이 끝나면 엔딩과 훈장이 공개됩니다.</li></ol><p>선택은 자동 저장됩니다. 하단 지표를 누르면 성적표가 열립니다.</p></section>';
+ const guide='<section class="panel play-guide"><h1>게임 방법</h1><h2>빠른 임기</h2><p>동결하거나 0.25%p 또는 0.50%p씩 조정하세요. 물가상승률을 2% 근처로 유지하고 성장과 금융 안정, 지지율을 지키세요.</p><h2>정규 임기 · 오늘의 도전</h2><ol><li>총재와 시나리오를 고르세요.</li><li>취임 기자회견에서 세 질문에 답하세요.</li><li>목표와 금리를 정하고 위원을 설득하세요. 과반은 4표입니다.</li><li>표결 뒤 기자회견을 열고 신문에서 결과를 확인하세요.</li><li>8번의 결정이 끝나면 엔딩과 훈장이 공개됩니다.</li></ol><p>선택은 자동 저장됩니다. 하단 지표를 누르면 성적표가 열립니다.</p></section>';
  return guide+'<details class="panel"><summary>경제 모형</summary><p>'+notice+'</p><p>2027년의 가상 경제입니다. 기준금리의 중립 수준을 2.50%로 가정하고 소비·물가·환율·대출 변화를 계산합니다. 성장률과 GDP갭은 모형 추정치입니다.</p><p>참고 자료 · 한국은행 통화정책 파급 경로와 2027년 회의 공지, FRED FEDFUNDS</p></details>';
 }
 function ending(){
@@ -5723,7 +5833,7 @@ function governmentScreen(){
 }
 function reviewScreen(){
  const r=game.pending;
- return '<section class="panel crisis"><div class="eyebrow">공식 공표 / 한국은행법 제92조</div><h1>금통위 재의 요구</h1><p>재정경제부장관이 정부 경제정책과의 상충을 이유로 '+value('rate',r.rate)+' 의결의 재의를 요구했습니다. 같은 안을 위원 5명 이상이 다시 찬성하면 대통령이 최종 결정합니다.</p><form id="review-form"><fieldset><legend>재의에서 행사할 총재의 표</legend>'+radio('motion',moves.map(d=>[d,label(d)]),r.change)+'</fieldset><button class="primary" type="submit">재의 표결 실시</button></form></section>';
+ return '<section class="panel crisis"><div class="eyebrow">공식 공표 / 한국은행법 제92조</div><h1>금통위 재의 요구</h1><p>재정경제부장관이 정부 경제정책과의 상충을 이유로 '+value('rate',r.rate)+' 의결의 재의를 요구했습니다. 같은 안을 위원 5명 이상이 다시 찬성하면 대통령이 최종 결정합니다.</p><form id="review-form"><fieldset><legend>재의에서 행사할 총재의 표</legend>'+radio('motion',availableMoves(r.origin.rate).map(d=>[d,label(d)]),r.change)+'</fieldset><button class="primary" type="submit">재의 표결 실시</button></form></section>';
 }
 function politicalReport(p,heading='국민 평가 · 가상 여론 지표'){
  if(!p)return '';
@@ -5751,7 +5861,7 @@ function abilityPanel(){
  const current=game.context?.ability;
  if(current){
  const r=current.report;
- const effect=r?'두 달 모형 시나리오 · '+metrics[r.key][0]+' · 동결 '+value(r.key,r.central)+' · 인하 '+value(r.key,r.lower)+' · 인상 '+value(r.key,r.higher)+' · 유가·수요 충격을 넣은 동결 '+value(r.key,r.adverse):
+ const effect=r?'두 달 뒤 '+metrics[r.key][0]+'<br>'+(r.paths??[{move:-.25,value:r.lower},{move:0,value:r.central},{move:.25,value:r.higher}]).map(p=>label(p.move)+' '+value(r.key,p.value)).join(' · ')+'<br>유가·수요 충격 시 동결 '+value(r.key,r.adverse):
  current.kind==='official'?'선택한 조합을 금리 표결과 따로 적용합니다.':'기자회견에서 담화와 같은 근거를 설명하면 시장이 예상하는 금리에 반영됩니다.';
  return '<section class="panel ability"><h2>'+a.name+'</h2><p>'+a.options[current.choice]+'</p><p class="muted">'+effect+'</p></section>';
  }
@@ -5771,6 +5881,7 @@ function watchNumbers(f){
 }
 function watchForecastPanel(f,previous,compact=false){
  if(!f)return '';
+ const wide=f.halfPoint&&(f.halfPoint.raise||f.halfPoint.cut)?'<p class="muted">이 중 0.50%p '+(f.halfPoint.raise?'인상 ':'인하 ')+(f.halfPoint.raise||f.halfPoint.cut)+'%</p>':'';
  const ranked=[...watchOutcomes].sort((a,b)=>f.probabilities[b]-f.probabilities[a]);
  const highest=ranked[0], second=ranked[1], probability=f.probabilities[highest];
  const tied=ranked.filter(k=>f.probabilities[k]===probability);
@@ -5778,7 +5889,7 @@ function watchForecastPanel(f,previous,compact=false){
  const close=tied.length===1&&probability-f.probabilities[second]<=5?'<p class="watch-close">'+watchOutcomeLabel(highest)+(highest==='cut'?'와 ':'과 ')+watchOutcomeLabel(second)+' 전망이 팽팽합니다.</p>':'';
  const delta=previous?watchOutcomes.map(k=>watchOutcomeLabel(k)+' '+signed(f.probabilities[k]-previous.probabilities[k])+'%p').join(' · '):'';
  const factors=(f.factors??[]).map(x=>'<li>'+x.name+' '+(x.value>.03?'요인이 금리 인상 전망에 힘을 보탰습니다.':x.value<-.03?'요인이 금리 인하 전망에 힘을 보탰습니다.':'요인의 영향은 작았습니다.')+'</li>').join('');
- return '<section class="panel watch-panel"><div class="eyebrow">BOK워치 · 2027 가상 시장</div><h2>'+f.date+' 금통위</h2><p class="muted">관측 기준 '+f.asOf+' · 회의까지 '+f.span+'일</p><div class="watch-hero"><strong>'+probability+'%</strong><span>'+lead+'</span></div>'+close+watchNumbers(f)+'<p>시장 예상 기준금리 <strong>'+value('rate',f.expected)+'</strong></p><p>현재 기준금리 '+value('rate',f.rate)+'</p>'+
+ return '<section class="panel watch-panel"><div class="eyebrow">BOK워치 · 2027 가상 시장</div><h2>'+f.date+' 금통위</h2><p class="muted">관측 기준 '+f.asOf+' · 회의까지 '+f.span+'일</p><div class="watch-hero"><strong>'+probability+'%</strong><span>'+lead+'</span></div>'+close+watchNumbers(f)+wide+'<p>시장 예상 기준금리 <strong>'+value('rate',f.expected)+'</strong></p><p>현재 기준금리 '+value('rate',f.rate)+'</p>'+
  (compact?'<p class="muted">주요 요인 · '+(f.factors?.[0]?.name??'공개 시장 지표')+'</p><button type="button" class="secondary" data-view="watch">시장 전망 자세히</button>':(delta?'<p>직전 발표 뒤 대비 '+delta+'</p>':'')+'<h3>전망을 움직인 요인</h3><ul>'+factors+'</ul><details class="watch-pressure"><summary>보조 지표 · 단기 인상 압력</summary><p class="muted">0~100 지수 · 7일 '+f.pressure7+' · 30일 '+f.pressure30+'. 다음 회의 확률과 별도로 표시합니다. 실제 BOK워치 서비스와 별개로 게임 지표를 사용합니다.</p></details>')+'<p class="muted watch-disclaimer">※ BOK워치 확률은 게임 내 금융시장 기대 모형의 가상 산출 결과이며, 한국은행 공식 발표가 아닙니다.</p></section>';
 }
 function watchPlot(points){
@@ -5834,7 +5945,7 @@ function debateRecord(r){
 }
 
 function getGovernorPersuasionDialogue(method, prop, s, bgKey){
- const propText = prop > 0 ? '0.25%p 인상' : prop < 0 ? '0.25%p 인하' : '동결';
+ const propText = label(prop);
  const infl = s.inflation.toFixed(2);
  const exp = s.expectations.toFixed(2);
  const gdp = s.growth.toFixed(1);
@@ -5842,25 +5953,25 @@ function getGovernorPersuasionDialogue(method, prop, s, bgKey){
 
  if(method === 'model'){
   if(prop < 0){
-   return '“조사국 거시 모형의 물가 전망 경로를 살펴보면, 소비자물가가 ' + infl + '%에서 목표치인 2.0%로 안정적으로 수렴하고 있습니다. 지금 선제적으로 기준금리를 0.25%p 낮추어 잠재성장률(' + gdp + '%)을 밑도는 실물경기의 하방 압력을 방어해야 합니다. 이번에는 저와 함께 인하안을 지지해 주십시오.”';
+   return '“조사국 거시 모형의 물가 전망 경로를 살펴보면, 소비자물가가 ' + infl + '%에서 목표치인 2.0%로 안정적으로 수렴하고 있습니다. 지금 선제적으로 기준금리를 ' + Math.abs(prop).toFixed(2) + '%p 낮추어 잠재성장률(' + gdp + '%)을 밑도는 실물경기의 하방 압력을 방어해야 합니다. 이번에는 저와 함께 인하안을 지지해 주십시오.”';
   } else if(prop > 0){
-   return '“조사국 계량 모형과 기대물가 경로를 보면 기대인플레이션이 ' + exp + '%로 여전히 목표를 웃돌고 있습니다. 기대물가가 고착화되면 나중에 치러야 할 긴축 비용이 훨씬 커지므로, 이번 회의에서 선제적으로 0.25%p 인상해야 합니다. 물가 안정을 위해 힘을 실어 주십시오.”';
+   return '“조사국 계량 모형과 기대물가 경로를 보면 기대인플레이션이 ' + exp + '%로 여전히 목표를 웃돌고 있습니다. 기대물가가 고착화되면 나중에 치러야 할 긴축 비용이 훨씬 커지므로, 이번 회의에서 선제적으로 ' + Math.abs(prop).toFixed(2) + '%p 인상해야 합니다. 물가 안정을 위해 힘을 실어 주십시오.”';
   } else {
    return '“현재 거시 모형의 전망 경로와 실제 관측 지표 간의 불확실성이 매우 높습니다. 물가(' + infl + '%)와 성장률(' + gdp + '%) 지표가 엇갈리는 국면인 만큼, 기존 통화정책의 누적 파급효과를 확인하며 기준금리를 현행대로 동결하는 것이 바람직합니다. 이번에는 동결안에 뜻을 모아 주십시오.”';
   }
  } else if(method === 'stability'){
   if(prop < 0){
-   return '“금융불균형 리스크는 정부의 거시건전성 대출 규제와 정책 조합(Policy Mix)을 통해 선별적으로 통제하고, 통화정책은 한계에 다다른 내수 활력과 영세 차주의 숨통을 틔우기 위해 0.25%p 인하로 대응해야 할 시점입니다. 정책 공조를 감안해 인하에 동의해 주십시오.”';
+   return '“금융불균형 리스크는 정부의 거시건전성 대출 규제와 정책 조합(Policy Mix)을 통해 선별적으로 통제하고, 통화정책은 한계에 다다른 내수 활력과 영세 차주의 숨통을 틔우기 위해 ' + Math.abs(prop).toFixed(2) + '%p 인하로 대응해야 할 시점입니다. 정책 공조를 감안해 인하에 동의해 주십시오.”';
   } else if(prop > 0){
-   return '“가계신용 증가세와 부동산·환율 불안 등 금융불균형 리스크가 누적되고 있습니다(금융위험 지수 ' + stress + '/100). 통화정책 차원에서 기준금리를 0.25%p 인상하여 시장의 레버리지 과열 심리에 명확한 경고 신호를 주어야 합니다. 금융안정을 위해 결단을 내려 주십시오.”';
+   return '“가계신용 증가세와 부동산·환율 불안 등 금융불균형 리스크가 누적되고 있습니다(금융위험 지수 ' + stress + '/100). 통화정책 차원에서 기준금리를 ' + Math.abs(prop).toFixed(2) + '%p 인상하여 시장의 레버리지 과열 심리에 명확한 경고 신호를 주어야 합니다. 금융안정을 위해 결단을 내려 주십시오.”';
   } else {
    return '“환율 변동성과 가계부채 흐름을 감안할 때 지금 섣불리 금리를 조정하는 것은 금융안정 면에서 실익보다 리스크가 큽니다. 거시건전성 정책과의 조율을 위해 금리를 동결하고 시장 안정을 도모해야 합니다. 이번 회의는 동결로 가시지요.”';
   }
  } else { // households
   if(prop < 0){
-   return '“고금리 기조의 장기화로 취약 차주와 영세 자영업자, 가계의 원리금 상환 부담이 한계에 다다랐습니다. 고용 부진과 서민경제의 추가 악화를 막기 위해 이번 회의에서 기준금리를 0.25%p 인하해야 합니다. 서민과 민생의 고통을 덜어주는 데 뜻을 함께해 주십시오.”';
+   return '“고금리 기조의 장기화로 취약 차주와 영세 자영업자, 가계의 원리금 상환 부담이 한계에 다다랐습니다. 고용 부진과 서민경제의 추가 악화를 막기 위해 이번 회의에서 기준금리를 ' + Math.abs(prop).toFixed(2) + '%p 인하해야 합니다. 서민과 민생의 고통을 덜어주는 데 뜻을 함께해 주십시오.”';
   } else if(prop > 0){
-   return '“물가가 불안해지면 취약계층과 서민 가계의 실질소득이 가장 먼저, 가장 크게 훼손됩니다. 중장기적으로 국민경제와 서민들의 살림살이를 지키기 위해서라도 지금 물가 오름세를 확실히 제압해야 합니다. 물가 안정을 위한 0.25%p 인상에 동참해 주십시오.”';
+   return '“물가가 불안해지면 취약계층과 서민 가계의 실질소득이 가장 먼저, 가장 크게 훼손됩니다. 중장기적으로 국민경제와 서민들의 살림살이를 지키기 위해서라도 지금 물가 오름세를 확실히 제압해야 합니다. 물가 안정을 위한 ' + Math.abs(prop).toFixed(2) + '%p 인상에 동참해 주십시오.”';
   } else {
    return '“차주의 이자 상환 부담 완화와 물가 안정 사이에서 정책적 균형을 잡아야 합니다. 어느 한쪽으로 급격히 기울어 시장에 충격을 주기보다는 현행 금리 수준을 유지하며 실물경제를 면밀히 살피겠습니다. 동결안을 지지해 주시기 바랍니다.”';
   }
@@ -5991,7 +6102,7 @@ function dialoguePanel(){
    +'<strong>'+label(active.initial)+' → '+label(active.final)+'</strong> · '+(active.outcome??'')+'<br>'
    +'<small class="muted">'+active.proof+'</small>'
    +'</div>'
-   +(active.firstHardShift?'<aside class="debate-turn"><strong>회의의 전환점</strong><p>“'+member.philosophy+' 원칙은 그대로입니다. 이번에는 제시한 지표를 반영해 표를 한 단계 옮기겠습니다.”</p></aside>':'')
+   +(active.firstHardShift?'<aside class="debate-turn"><strong>회의의 전환점</strong><p>“'+member.philosophy+' 원칙은 그대로입니다. 이번에는 제시한 지표를 반영해 제 표를 바꾸겠습니다.”</p></aside>':'')
    +'<div class="dialogue-finish-actions"><button type="button" class="primary" data-action="close-member">회의실로 돌아가기 🏛️</button></div>';
 
   return '<section class="panel dialogue character-scene">'+header+stanceCard+historyText+goalEvidence+threadHtml+resultHtml+'</section>';
@@ -6087,7 +6198,7 @@ function scoreValue(k,n){
 }
 function scoreChange(k,from,to){
  if(!Number.isFinite(from)||!Number.isFinite(to))return '—';
- const delta=Number((to-from).toFixed(2));
+ const delta=k==='inflation'?inflationDelta(from,to):Number((to-from).toFixed(2));
  const unit=k==='yield'||metrics[k]?.[1]==='%'?'%p':k==='fx'?'원':metrics[k]?.[1]==='p'?'p':metrics[k]?.[1]==='/100'?'/100':'점';
  return delta===0?'→ 보합':(delta>0?'↑ ':'↓ ')+Math.abs(delta).toFixed(2)+unit;
 }
@@ -6095,7 +6206,7 @@ function economicHud(){
  if(game.phase==='setup'||game.phase==='scenario')return '';
  const [,prev,now]=scoreSnapshots();
  const observed=game.state.month?new Date(Date.UTC(2027,game.state.month,0)).toISOString().slice(0,10):'2027-01-01';
- const item=k=>'<span><small>'+({rate:'금리',inflation:'물가',fx:'환율',approval:'지지도',trust:'신뢰'}[k]??metrics[k]?.[0]??scoreLabels[k])+'</small> <strong>'+scoreValue(k,now[k])+'</strong><small> '+scoreChange(k,prev[k],now[k])+'</small></span>';
+ const item=k=>'<span><small>'+({rate:'금리',inflation:'물가상승률',fx:'환율',approval:'지지도',trust:'신뢰'}[k]??metrics[k]?.[0]??scoreLabels[k])+'</small> <strong>'+scoreValue(k,now[k])+'</strong><small> '+scoreChange(k,prev[k],now[k])+'</small></span>';
  return '<section class="economic-hud" aria-label="상시 경제지표"><div class="hud-core"><span><small>관측 기준</small> <strong>'+observed+'</strong></span>'+['rate','inflation','fx'].map(item).join('')+button('scorecard',glyph('chart')+'경제 성적표',false)+'</div><div class="hud-more" aria-label="경기와 정책 평가"><span><small>성장률 전망</small> <strong>'+now.gdpForecast.toFixed(1)+'%</strong><small> '+(now.gdpRevision>=0?'+':'')+now.gdpRevision.toFixed(1)+'%p</small></span>'+['approval','trust'].map(item).join('')+'</div></section>';
 }
 function scoreSummaryInfographic(){
@@ -6384,7 +6495,7 @@ document.addEventListener('click',e=>{
   }
   const next=decide(game,proposal,focus,forecast);
   selectedMember=null;argumentMethod=null;
-  alternative=moves.find(d=>d!==next.pending.change);
+  alternative=alternativeTo(next.pending);
   commit(next);
   if(next.phase!=='review')showBallot(next.pending);
   return;
@@ -6536,7 +6647,7 @@ document.addEventListener('submit',e=>{
  if(!game.context?.goal){meetingStep=1;commit({...game,context:{...game.context,uiStep:1}});return;}
  const next=decide(game,proposal,focus,forecast);
  selectedMember=null;argumentMethod=null;
- alternative=moves.find(d=>d!==next.pending.change);
+ alternative=alternativeTo(next.pending);
  commit(next);
  if(next.phase!=='review')showBallot(next.pending);
 });

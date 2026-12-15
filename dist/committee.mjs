@@ -1,6 +1,7 @@
 import {clamp,derivedMacro} from './economy.mjs';
 import {seededDraw} from './scenarios.mjs';
 import {researchEvidence} from './abilities.mjs';
+import {policyMoves} from './goals.mjs';
 
 export const backgrounds={
  scholar:{name:'저명한 경제학자',focus:'모형과 통계',argument:'모형의 경로와 관측 지표를 대조한다',government:'추정과 관측을 구분해 독립적 판단 근거를 제시한다',rebuttal:'기대물가와 실측 물가를 함께 대조해 전망의 전제를 검증한다',bonus:'model'},
@@ -90,7 +91,8 @@ export function memberMemory(game,record,next){
  return trust;
 }
 export function voteRunoff(votes){
- const ranking=[-.25,0,.25].map(move=>({move,count:votes.filter(v=>v.vote===move).length})).sort((a,b)=>b.count-a.count||Math.abs(a.move)-Math.abs(b.move)||a.move-b.move);
+ if(votes.length!==7||votes.some(v=>!policyMoves.includes(v.vote)))throw Error('Invalid committee vote');
+ const ranking=policyMoves.map(move=>({move,count:votes.filter(v=>v.vote===move).length})).sort((a,b)=>b.count-a.count||Math.abs(a.move)-Math.abs(b.move)||a.move-b.move);
  if(ranking[0].count>=4)return {change:ranking[0].move,runoff:null};
  const options=ranking.slice(0,2).map(r=>r.move);
  const runoff=votes.map(v=>({...v,preferred:v.vote,vote:options.includes(v.vote)?v.vote:[...options].sort((a,b)=>Math.abs(a-v.vote)-Math.abs(b-v.vote)||Math.abs(a)-Math.abs(b))[0]}));

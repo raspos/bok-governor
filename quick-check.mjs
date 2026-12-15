@@ -38,19 +38,30 @@ try{
   await shot('start');
   const first=await saved();
   assert.equal(first.phase,'quick');
-  const rect=await p.locator('.q-rate').first().boundingBox();
-  console.log(size,'rate buttons end at y',Math.round(rect.y+rect.height));
-  if(height>500)assert.ok(rect.y+rect.height<=height);
+  const buttons=await p.locator('.q-rate').evaluateAll(elements=>elements.map(el=>({
+   bottom:el.getBoundingClientRect().bottom,clipped:el.scrollWidth>el.clientWidth+1,disabled:el.disabled,
+   rate:el.querySelector('strong').textContent,delta:el.querySelector('small').textContent,
+  })));
+  assert.deepEqual(buttons.map(b=>b.rate),['2.50%','2.75%','3.00%','3.25%','3.50%']);
+  assert.deepEqual(buttons.map(b=>b.delta),['−0.50%p','−0.25%p','유지','+0.25%p','+0.50%p']);
+  assert.ok(buttons.every(b=>!b.disabled&&!b.clipped),JSON.stringify(buttons));
+  const bottom=Math.max(...buttons.map(b=>b.bottom));
+  console.log(size,'rate buttons end at y',Math.round(bottom));
+  if(height>500||width>=650)assert.ok(bottom<=height);
   let calls=0;
   for(let i=0;i<8;i++){
    if((await saved()).phase==='quick-call'){
     calls++;await shot('call');await go('q-coordinate');
    }
-   await p.locator('.q-rate').nth([0,1,0,2,1,0,1,2][i]).click();
+   const step=[0,4,2,3,1,0,2,4][i];
+   const prior=await saved();
+   await p.locator('.q-rate').nth(step).click();
    const result=await saved();
    assert.equal(result.records.length,i+1);
+   assert.equal(result.state.rate,prior.state.rate+[-.5,-.25,0,.25,.5][step]);
+   assert.match(await p.locator('.q-next').innerText(),new RegExp((result.state.month-prior.state.month)+'개월 뒤'));
    if(i===0){
-    assert.equal(result.state.rate,first.state.rate-.25);await shot('news');
+    await shot('news');
     await p.reload({timeout:80000});assert.deepEqual(await saved(),result);
     await go('scorecard');await p.locator('dialog.scorecard button.secondary').first().click();
     await go('home-title');await shot('resume');

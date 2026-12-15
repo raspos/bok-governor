@@ -1,3 +1,4 @@
+import {modelRevision} from './economy.mjs';
 // Configure the full HTTPS route after the independent ranking API is live.
 // A blank route leaves existing, offline and iOS games completely local.
 const rankingEndpoint='https://bok-governor-ranking.onrender.com/v1/daily';
@@ -8,8 +9,8 @@ export const rankingDate=()=>rankingEnabled?new Date(Date.now()+9*3600000).toISO
 // response if the governor later coordinates a different policy.
 export function trackDaily(previous,next,enabled=rankingEnabled){
  if(!enabled||!next.daily)return next;
- if(next.phase==='inaugural'&&!next.inaugural.answers.length)return {...next,dailyActions:[]};
- if(!Array.isArray(previous?.dailyActions)||previous.daily!==next.daily)return next;
+ if(next.phase==='inaugural'&&!next.inaugural.answers.length)return {...next,dailyModel:modelRevision,dailyActions:[]};
+ if(previous?.dailyModel!==modelRevision||!Array.isArray(previous.dailyActions)||previous.daily!==next.daily)return next;
  const c=next.context;
  let row;
  switch(previous.phase){
@@ -37,7 +38,8 @@ export function trackDaily(previous,next,enabled=rankingEnabled){
 
 export function rankingPanel(g){
  if(!g)return rankingEnabled?'<button class="secondary" data-action="rank-list">전국 순위</button>':'';
- if(!rankingEnabled||g.phase!=='end'||g.daily!==rankingDate()||!g.dailyActions?.length)return '';
+ if(!rankingEnabled||g.phase!=='end'||g.daily!==rankingDate())return '';
+ if(g.dailyModel!==modelRevision||!g.dailyActions?.length)return '<p class="muted">이전 버전의 도전입니다. 새로 시작한 도전부터 순위에 등록할 수 있어요.</p>';
  return '<button class="secondary" data-action="daily-ranking">오늘의 전국 순위</button>';
 }
 
@@ -52,7 +54,7 @@ function rankingKey(day){
 }
 
 export function openRanking(g,trigger){
- if(!rankingPanel(g))return;
+ if(!rankingPanel(g)||g&&g.dailyModel!==modelRevision)return;
  const viewing=!g;
  const dlg=document.createElement('dialog');
  dlg.className='pref-sheet';
@@ -72,8 +74,9 @@ export function openRanking(g,trigger){
     signal:abort.signal,
     redirect:'error',referrerPolicy:'no-referrer',credentials:'omit',cache:'no-store',
     ...(!viewing&&{method:'POST',headers:{'Content-Type':'application/json'},
-     body:JSON.stringify({consent:true,day:g.daily,id:rankingKey(g.daily),actions:g.dailyActions})})
+     body:JSON.stringify({consent:true,model:g.dailyModel,day:g.daily,id:rankingKey(g.daily),actions:g.dailyActions})})
    });
+   if(response.status===412){status.textContent='게임이 업데이트됐습니다. 새로고침 후 다시 도전해 주세요.';return;}
    if(response.status===409){status.textContent='오늘의 순위 등록이 마감됐습니다.';return;}
    if(response.status===429){status.textContent='잠시 뒤 다시 시도해 주세요.';return;}
    if(response.status===422){status.textContent='선택 기록을 검증하지 못했습니다.';return;}

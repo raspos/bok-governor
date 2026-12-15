@@ -1,5 +1,5 @@
-import {clamp,tape,project} from './economy.mjs';
-import {start,moves} from './game.mjs';
+import {clamp,tape,project,inflationDelta} from './economy.mjs';
+import {start,moves,availableMoves} from './game.mjs';
 import {dates} from './schedule.mjs';
 import {incidents,activeIncidents,scenarioShocks} from './scenarios.mjs';
 import {marketResponse} from './dots.mjs';
@@ -18,8 +18,9 @@ export function quickPoints(s,p){
  return Math.round(stability+growth+finance+clamp((p.approval-35)/2,0,15));
 }
 export function quickMove(g,move){
- if(!g.quick||g.phase!=='quick'||!moves.includes(move)||g.turn!==g.records.length||g.turn>=dates.length)throw Error('Invalid rate decision');
- const s=g.state,rate=clamp(s.rate+move,0,10);
+ if(!g.quick||g.phase!=='quick'||g.turn!==g.records.length||g.turn>=dates.length)throw Error('Invalid rate decision');
+ if(!availableMoves(g.state.rate).includes(move))throw RangeError('Invalid policy rate change');
+ const s=g.state,rate=s.rate+move;
  const endMonth=dates[g.turn+1]?Number(dates[g.turn+1].slice(5,7))-1:12;
  const events=activeIncidents(g);
  const interval=tape(g.seed,12).slice(s.month,endMonth);
@@ -66,7 +67,7 @@ export function cityView(s){
 }
 export function publicVoice(s,before){
  const delta=k=>s[k]-before[k];
- const loan=delta('loan'),jobs=delta('growth'),prices=delta('inflation'),fx=delta('fx');
+ const loan=delta('loan'),jobs=delta('growth'),prices=inflationDelta(before.inflation,s.inflation),fx=delta('fx');
  const lines=[
   [Math.abs(loan)*2.2,'주택 대출자',loan>0?(s.month%2?'이자 내고 나면 생활비가 빠듯해요.':'대출 갈아탈 때를 놓쳤네요.'):(s.month%2?'이자 부담이 좀 줄겠네요.':'이번 달은 적금을 깰 필요 없겠어요.')],
   [Math.abs(s.housing-before.housing)*1.9,'신혼부부',s.housing>before.housing?'집 보러 갈 때마다 더 비싸네요.':'내 집 마련, 조금 더 기다려 볼까요?'],
@@ -79,14 +80,14 @@ export function publicVoice(s,before){
  return {person,quote};
 }
 function quickNews(s,o){
- const loan=s.loan-o.loan, gap=s.growth-o.growth, inflation=s.inflation-o.inflation;
+ const loan=s.loan-o.loan, gap=s.growth-o.growth, inflation=inflationDelta(o.inflation,s.inflation);
  if(s.stress>=42&&s.stress>o.stress)return '금융 불안 확산, 위험 지수 '+s.stress.toFixed(0)+'점';
  if(s.fx>=1490&&s.fx>o.fx)return '원화 약세, 달러당 '+Math.round(s.fx).toLocaleString('ko-KR')+'원';
  if(s.growth<0&&o.growth>=0)return '성장률 마이너스 전환';
- if(Math.abs(s.inflation-2)<=.1&&Math.abs(o.inflation-2)>.1)return '물가상승률, 2% 목표 근접';
+ if(Math.abs(inflationDelta(2,s.inflation))<=.1&&Math.abs(inflationDelta(2,o.inflation))>.1)return '물가상승률, 2% 목표 근접';
  if(Math.abs(gap)>.35)return '성장률 '+quickPct(s.growth)+(gap>0?', 경기 반등':', 경기 둔화');
  if(Math.abs(loan)>.15)return '대출금리 '+quickPct(s.loan)+(loan>0?', 이자 부담 확대':', 이자 부담 완화');
- return '물가상승률 '+quickPct(s.inflation)+(Math.abs(inflation)<.005?' 유지':inflation>0?'로 상승':'로 하락');
+ return '물가상승률 '+quickPct(s.inflation)+(inflation===0?' 유지':inflation>0?'로 상승':'로 하락');
 }
 export function cityReport(g){
  const r=g.records.at(-1),s=g.state,{person,quote}=publicVoice(s,r.origin);
@@ -109,13 +110,23 @@ function quickProblem(s,g){
 function quickStats(g,news){
  const r=g.records.at(-1),s=g.state;
  const stats=[['물가상승률',s.inflation,r?.origin.inflation],['성장률',s.growth,r?.origin.growth],['지지율',g.politics.approval,g.records.at(-2)?.politics.approval??55]];
- return '<div class="q-stats">'+stats.map(([k,x,y],i)=>'<div><span>'+k+'</span><strong>'+x.toFixed(i===2?1:2)+'%</strong><small>'+(news?quickDelta(x-y,'%p'):['목표 2%','잠재 '+quickPct(s.capacity),'금융위험 '+Math.round(s.stress)][i])+'</small></div>').join('')+'</div>';
+ return '<div class="q-stats">'+stats.map(([k,x,y],i)=>{
+  const change=news?(i===0?inflationDelta(y,x):x-y):null;
+  const caption=news?(change===0?'보합':quickDelta(change,'%p')):['목표 2%','잠재 '+quickPct(s.capacity),'금융위험 '+Math.round(s.stress)][i];
+  return '<div><span>'+k+'</span><strong>'+x.toFixed(i===2?1:2)+'%</strong><small>'+caption+'</small></div>';
+ }).join('')+'</div>';
 }
 function quickCall(g){
  return '<section class="q-phone"><div class="q-dial">'+glyph('phone')+'</div><small>대통령실 직통 전화</small><h1>대통령 한서원</h1><p>“'+(g.state.growth<g.state.capacity?'경기가 식고 있습니다.':'민생 지원 요청이 많습니다.')+'<br>정부도 돈을 풀까요?”</p><button data-action="q-coordinate"><strong>지원에 공조합니다</strong><span>소비 증가 · 물가 상승 압력</span></button><button data-action="q-evidence"><strong>금리로 대응하겠습니다</strong><span>추가 지원 없이 독자 결정</span></button></section>';
 }
 function quickRates(s){
- return '<div class="q-rates">'+moves.map((m,i)=>'<button class="q-rate" data-action="q-rate" data-step="'+i+'"><span>'+['↘ 인하','― 동결','↗ 인상'][i]+'</span><strong>'+quickPct(s.rate+m)+'</strong><small>'+['경기 부양','추이 관찰','물가 억제'][i]+'</small></button>').join('')+'</div>';
+ const options=availableMoves(s.rate);
+ return '<div class="q-rates" role="group" aria-label="기준금리 결정">'+moves.map((m,i)=>{
+  const rate=s.rate+m,disabled=!options.includes(m);
+  const [kind,title]=m<0?['cut','인하']:m>0?['hike','인상']:['hold','동결'];
+  return '<button class="q-rate '+kind+'" data-action="q-rate" data-step="'+i+'"'+(disabled?' disabled':'')+'>'+
+   '<span>'+title+'</span><strong>'+(disabled?'—':quickPct(rate))+'</strong><small>'+(m?quickDelta(m,'%p'):'유지')+'</small></button>';
+ }).join('')+'</div>';
 }
 export function quickScreen(g){
  const s=g.state,r=g.records.at(-1),news=g.phase==='quick-news',last=g.turn===7;
@@ -124,7 +135,7 @@ export function quickScreen(g){
  let panel;
  if(g.phase==='quick-call')panel=quickCall(g);
  else if(news){
-  panel=cityReport(g)+'<div class="q-body"><div class="q-next"><span>'+r.endMonth+'월 말 · 기준금리 '+quickPct(s.rate)+'</span><b>이번 결정 '+r.points+'점</b></div>'+quickStats(g,true)+
+  panel=cityReport(g)+'<div class="q-body"><div class="q-next"><span>'+(r.endMonth-r.origin.month)+'개월 뒤 · 기준금리 '+quickPct(s.rate)+'</span><b>이번 결정 '+r.points+'점</b></div>'+quickStats(g,true)+
   '<button class="q-continue" data-action="q-next">'+(last?'임기 결산':quickNext(g).phase==='quick-call'?glyph('phone')+' 대통령 전화 받기':'다음 결정')+glyph('arrow')+'</button></div>';
  }else{
   const event=activeIncidents(g).find(e=>e.start===s.month);
