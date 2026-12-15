@@ -97,7 +97,7 @@ button,select,input{touch-action:manipulation}
 .front-page .chart{max-height:8rem}
 .front-page{background:#faf7ef;color:#242321}
 .front-page header{border-block:1px solid #292622}
-.joongang-logo{width:clamp(11rem,42vw,19rem);aspect-ratio:263/67;margin:.6rem auto;background:url('./joongang-logo.png') center/contain no-repeat}
+
 .front-page header p:first-child{color:#a62817;font-weight:700}
 .front-page footer{border-top:1px solid #a62817}
 .newspaper.front-page h2{line-height:1.2;margin-block:1rem;font-family:"Batang","Noto Serif KR",serif;font-size:clamp(1.65rem,4vw,3rem)}

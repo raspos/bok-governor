@@ -1,0 +1,98 @@
+/* The archive has an independent scroller below its tab strip, including in landscape. */
+dialog.career-dialog,.career-result{
+ --cr-gold:#efd099;--cr-dim:#bcc9da;--cr-line:#d8e5ff29;--cr-space:clamp(14px,4.8vw,28px);
+ color:#fcf6e9;background:radial-gradient(ellipse at 95% -35%,#324461,transparent 62%),#101c2b;
+ border:1px solid #a0885f;font:450 1rem/1.55 var(--type-ui,system-ui);font-variant-numeric:tabular-nums;
+ word-break:keep-all;overflow-wrap:anywhere;text-align:left;color-scheme:dark;
+}
+dialog.career-dialog{
+ width:min(620px,calc(100vw - 24px - env(safe-area-inset-left) - env(safe-area-inset-right)));
+ height:min(710px,calc(100vh - 32px));
+ height:min(710px,calc(100dvh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
+ max-width:none;max-height:none;overflow:hidden;border-radius:14px;padding:0;margin:auto;
+ box-shadow:0 20px 64px #0009;position:fixed;inset:0;
+}
+dialog.career-dialog[open]{display:flex;flex-direction:column}
+dialog.career-dialog::backdrop{background:#040912bb;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+body:has(.career-dialog[open]){overflow:hidden}
+.career-result{margin:14px 0;padding:var(--cr-space);border-radius:8px}
+:is(.career-dialog,.career-result) :is(button,summary){
+ font:620 .95rem/1.4 var(--type-ui,system-ui);min-height:44px;cursor:pointer;touch-action:manipulation;
+ color:inherit;letter-spacing:normal;
+}
+:is(.career-dialog,.career-result) button{
+ display:inline-flex;align-items:center;justify-content:center;gap:7px;
+ background:transparent;border:1px solid var(--cr-line);border-radius:7px;padding:9px 12px;
+}
+:is(.career-dialog,.career-result) :is(button,summary,.cr-panel):focus-visible{outline:2px solid var(--cr-gold);outline-offset:-2px}
+:is(.career-dialog,.career-result) button:active{background-color:#ffffff1a}
+:is(.career-dialog,.career-result) p{font-size:.94rem;color:var(--cr-dim);margin:.6rem 0 0}
+.career-dialog small{display:block;font-size:.85rem;color:var(--cr-dim);font-weight:460;line-height:1.5;margin-top:.2rem}
+.career-dialog ul{list-style:none;padding:0;margin:0}
+.career-dialog h2,.career-dialog h3,.cr-heading strong{color:inherit;font-family:var(--type-title,serif);margin:0;font-size:1.5rem;line-height:1.3}
+.career-dialog h3{font-family:inherit;font-size:1.1rem;margin:1.3rem 0 .8rem}
+.career-dialog h3:first-child{margin-top:0}
+.career-dialog h3 span{float:right;color:var(--cr-gold);font-size:.87rem;line-height:1.65;font-weight:550}
+.cr-heading,.cr-bests li,.cr-actions,.cr-medals li,.cr-numbers,.cr-tabs,.cr-run summary,.cr-today p:first-of-type,.cr-awards{display:flex;align-items:center;gap:.6rem}
+.cr-heading,.cr-bests li{justify-content:space-between}
+.cr-heading b,.cr-bests b,.cr-run summary b{color:var(--cr-gold);white-space:nowrap}
+.cr-heading strong{font-size:1.25rem}
+.cr-heading b{font-size:1.5rem}
+.cr-top{background:#08121f66;border-bottom:1px solid var(--cr-line);padding:12px var(--cr-space) 0}
+.cr-top .cr-heading button{min-width:44px;padding:0;border:none}
+.cr-tabs{margin-top:.5rem}
+.cr-tabs button{flex:1;font-size:clamp(.84rem,3.7vw,1rem);color:var(--cr-dim);border:none;border-radius:0;border-bottom:2px solid transparent;padding:8px 0}
+.cr-tabs button[aria-pressed="true"]{border-color:var(--cr-gold);color:var(--cr-gold)}
+.cr-panel{flex:1;overflow:auto;overscroll-behavior:contain;scrollbar-color:#9d885c #101c2b;padding:var(--cr-space);min-height:0}
+.cr-bests li{border-bottom:1px solid var(--cr-line);padding:9px 0}
+.cr-bests li:first-child{padding-top:0}
+.cr-bests li b{font-size:.92rem;font-weight:560}
+.cr-guide,.cr-run{background:transparent;color:var(--cr-dim);padding:0;border:0;margin:0;font-size:.9rem}
+.cr-guide summary{padding:11px 0;font-size:.9rem;color:var(--cr-gold)}
+.cr-run{border-top:1px solid var(--cr-line)}
+.cr-run[open]{padding-bottom:16px}
+.cr-run summary{padding:12px 0;color:#fcf6e9}
+.cr-run summary span{flex:1}
+.cr-run summary::-webkit-details-marker{display:none}
+.cr-run summary::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg);margin:0 4px}
+.cr-run[open] summary::after{transform:rotate(-135deg)}
+.cr-summary{display:flex;align-items:center;gap:clamp(12px,5vw,48px);max-width:660px;margin:auto}
+.cr-ring{position:relative;display:grid;place-content:center;text-align:center;flex:none;width:clamp(84px,25vw,132px);aspect-ratio:1;line-height:1.2;color:var(--cr-gold)}
+.cr-ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);fill:none;stroke:var(--cr-line);stroke-width:4}
+.cr-ring circle+circle{stroke:currentColor;stroke-linecap:round}
+.cr-ring strong{font:740 clamp(1.8rem,9vw,3rem)/1.15 var(--type-number,system-ui)}
+.cr-ring span{color:var(--cr-dim);font-size:.78rem}
+.cr-numbers{flex:1;display:grid;gap:9px;color:var(--cr-dim)}
+.cr-numbers span{font-size:.88rem;color:var(--cr-dim);line-height:1.4}
+.cr-numbers b{float:right;color:#fff9e8}
+.cr-numbers i,.cr-bests i{display:block;flex:1;margin-top:4px;height:5px;border-radius:1px;background:linear-gradient(90deg,var(--cr-gold) var(--done),var(--cr-line) var(--done))}
+.cr-numbers i{--step:calc(100% / var(--count));-webkit-mask:repeating-linear-gradient(90deg,#000 0 calc(var(--step) - 2px),transparent 0 var(--step));mask:repeating-linear-gradient(90deg,#000 0 calc(var(--step) - 2px),transparent 0 var(--step))}
+.cr-bests li b{width:3em;text-align:right}
+.cr-bests li span{width:7.4em}
+.cr-bests i{margin:0}
+.career-result .cr-awards{margin-top:16px;flex-wrap:wrap;justify-content:center;font-weight:650;font-size:.85rem}
+.cr-awards span{display:flex;gap:5px;align-items:center}
+.cr-today small{text-align:center}
+.cr-actions{margin-top:14px;flex-wrap:wrap}
+.cr-actions button{flex:1 0 108px;font-size:.94rem;padding:10px 7px}
+.cr-actions button[data-action="share"],.cr-actions button[data-cr="confirm"]{border-color:#b39a71;color:var(--cr-gold)}
+.cr-panel button.cr-erase{margin-top:1rem;color:var(--cr-dim);font-size:.9rem}
+.cr-panel .cr-medals li{padding:13px 0;border-bottom:1px solid var(--cr-line);font-size:.83rem;color:var(--cr-dim);gap:12px}
+.cr-medals b{font-size:1rem;color:#fcf6e9}
+.cr-medals p{margin:2px 0 0}
+.cr-medals svg{width:42px;height:42px;flex:none;padding:10px;border:1px solid var(--cr-line);border-radius:50%}
+.cr-medals li.won svg{background:#614621;border-color:#cda972;padding:7px}
+.cr-panel .cr-medals .won,.career-result .cr-awards,.cr-today p:first-of-type,.cr-today strong{color:var(--cr-gold)}
+.cr-awards svg{flex:none}
+.cr-panel .cr-today{position:relative;padding:4px 0 8px}
+.cr-today .cr-seal{position:absolute;right:0;top:0;width:clamp(56px,18vw,88px);color:var(--cr-gold);opacity:.76}
+.cr-today p:first-of-type{font-weight:650;margin:0}
+.cr-panel .cr-today h3{font:750 clamp(1.45rem,6vw,2rem)/1.35 var(--type-title,serif);margin:1.2rem 0 .85rem;max-width:76%;text-wrap:balance}
+.cr-today strong{display:block;font-size:1.06rem;text-wrap:balance}
+.cr-today dl{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;border-block:1px solid var(--cr-line);margin:24px 0;padding:18px 0}
+.cr-today dt{color:var(--cr-dim)}
+.cr-today dd{margin:0;font-weight:620;text-align:right}
+.cr-panel button.cr-primary{display:flex;font-size:1.04rem;color:#132034;background:linear-gradient(135deg,#ffeac2,#e1b777);min-height:52px;width:100%;margin:24px 0 12px;font-weight:765}
+@media(max-height:450px){
+ .cr-top{padding-top:4px}.cr-tabs{margin-top:0}.cr-top h2{font-size:1.25rem}
+}

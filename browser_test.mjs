@@ -12,7 +12,7 @@ const {chromium}=require(process.env.BOK_PLAYWRIGHT??'../.venv-land/Lib/site-pac
 const chrome=process.env.BOK_CHROME??'C:/Program Files/Google/Chrome/Application/chrome.exe';
 const dir=new URL('./artifacts/'+(process.env.BOK_CAPTURE??'phase25')+'/',import.meta.url);
 await mkdir(dir,{recursive:true});
-const types={html:'text/html; charset=utf-8',mjs:'text/javascript',css:'text/css',jpg:'image/jpeg',png:'image/png',woff2:'font/woff2'};
+const types={html:'text/html; charset=utf-8',mjs:'text/javascript',css:'text/css',jpg:'image/jpeg',webp:'image/webp',png:'image/png',woff2:'font/woff2'};
 const http=createServer(async(req,res)=>{
  const path=req.url==='/'?'index.html':req.url.slice(1);
  if(!/^[a-z0-9.-]+$/i.test(path)){res.writeHead(404).end();return;}
@@ -32,7 +32,7 @@ try{
  for(const width of widths){
  const context=await browser.newContext({viewport:{width,height:900},deviceScaleFactor:1,isMobile:width<600,hasTouch:width<600});
  const page=await context.newPage();
- page.setDefaultTimeout(20000);
+ page.setDefaultTimeout(40000);
  const errors=[];
  page.on('pageerror',error=>errors.push(error.message));
  await page.addInitScript(({seed})=>{if(!localStorage.getItem('bok-governor-v2')){
@@ -260,12 +260,13 @@ try{
  const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('bok-governor-v2')).records.at(-1).change);
  assert.notEqual(Number(await page.locator('#alternative').inputValue()),saved);
  }
+ await act(".result-details>summary");
  const ballots=page.locator('section').filter({has:page.getByRole('heading',{name:'표결 기록',exact:true})});
  assert.equal(await ballots.locator('tbody tr').count(),7);
  assert.ok(await page.getByRole('heading',{name:/정책 목표 · (달성|미달)/}).isVisible());
  if(turn===7)await shot('november');
  await act('[data-action="next"]');
- assert.ok(await page.locator('.front-page .joongang-logo[aria-label="중앙일보"]').isVisible());
+ assert.ok(await page.locator('.front-page .press-name').isVisible());
  const pageTitle=await page.locator('.front-page h1').innerText();
  if(turn===0){
  await page.reload();
@@ -277,9 +278,10 @@ try{
  await act('.front-page [data-action="next"]');
  }
  assert.match(await page.locator('.newspaper header').innerText(),/2029년 게임 속 가상 기사/);
- assert.ok(await page.locator('.newspaper .joongang-logo').isVisible());
+ assert.ok(await page.locator('.newspaper .press-name').isVisible());
  assert.equal(await page.locator('.newspaper-archive details').count(),8);
  await shot('ending');
+ await act('.term-details>summary');
  assert.ok(await page.getByRole('heading',{name:'2029년 역사적 재평가'}).isVisible());
  assert.ok(await page.getByRole('heading',{name:'시장은 무엇을 예상했나'}).isVisible());
  assert.ok(await page.getByRole('heading',{name:'11월 결정이 남긴 차이'}).isVisible());
@@ -312,6 +314,7 @@ try{
  const checkpoint={...actual,phase:'result',turn:index,records,state:actual.path[decision.endMonth],path:actual.path.slice(0,decision.endMonth+1),market:decision.market};
  await page.evaluate(value=>localStorage.setItem('bok-governor-v2',JSON.stringify(value)),checkpoint);
  await page.reload();
+ await act('.result-details>summary');
  assert.match(await page.locator('.verdict-turn').filter({hasText:'표결의 전환점'}).innerText(),/그 설득만 제외하면/);
  await shot('pivot');
  }

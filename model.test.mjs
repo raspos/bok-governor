@@ -106,9 +106,9 @@ test('offline game renders and handles eight meetings and reassessment through U
  const submit=(id,key,value)=>events.submit({target:{id,elements:{[key]:{value}}},preventDefault(){}});
  assert.match(main.innerHTML,/한은 총재/);
  click('new-term');
- assert.match(main.innerHTML,/어떤 총재로 시작할 것인가/);
+ assert.match(main.innerHTML,/총재 선택/);
  click('background-scholar');
- assert.match(main.innerHTML,/어떤 경제 상황에서 출발할 것인가/);
+ assert.match(main.innerHTML,/시나리오 선택/);
  click('scenario-standard');
  assert.match(main.innerHTML,/신년 기자간담회/);
  for(const choice of ['conditional','prices','activity'])submit('inaugural-form','answer',choice);
@@ -144,7 +144,7 @@ test('offline game renders and handles eight meetings and reassessment through U
  assert.match(main.innerHTML,/2027년 게임 속 가상 기사/);
  click('next');
  }
- assert.match(main.innerHTML,/어떤 총재로 남을 것인가/);
+ assert.match(main.innerHTML,/임기 결산/);
  assert.match(main.innerHTML,/2029년 역사적 재평가/);
  assert.equal(JSON.parse(stored.get('bok-governor-v2')).records.length,8);
 });

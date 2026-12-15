@@ -22,11 +22,11 @@ export const startScenarios={
   state:{month:0,rate:3.25,fed:4.00,inflation:3.7,growth:1.3,fx:1460,stress:35,unemployment:3.2,debt:3.8,housing:1.2,loan:4.90,oil:85,consumption:1.3,investment:1.4,debtStock:100,imbalance:38,expectations:3.2,capacity:1.8,gaps:[.75,.75,.75]},
   market:{...openingMarket,expected:3.40,yield:3.48},
   inauguralQ3:{
-   question:'총재님, 소비자물가 상승률이 3%대 후반까지 오르며 서민 물가 부담이 극심합니다. 당장 가장 걱정하시는 위험 요인은 무엇입니까?',
+   question:'소비자물가 상승률이 3%대 후반입니다. 가장 큰 위험은요?',
    choices:[
-    {id:'prices',label:'고물가 고착화',text:s=>'소비자물가 상승률이 '+s.inflation.toFixed(2)+'%에 달하고 기대인플레이션도 '+s.expectations.toFixed(2)+'%입니다. 임금과 물가의 연쇄 상승을 차단하는 것이 최우선입니다.'},
-    {id:'activity',label:'내수 급랭 위험',text:s=>'물가를 잡기 위한 긴축 기조 속에서 민간소비와 설비투자가 과도하게 얼어붙지 않는지 면밀히 점검하고 있습니다.'},
-    {id:'markets',label:'차주 이자 부담',text:s=>'대출금리가 '+s.loan.toFixed(2)+'%까지 오르며 취약계층의 원리금 상환 부담이 가중되는 점을 우려하고 있습니다.'}
+    {id:'prices',label:'고물가 고착화',text:s=>'물가상승률은 '+s.inflation.toFixed(2)+'%, 기대인플레이션은 '+s.expectations.toFixed(2)+'%입니다. 임금과 물가의 연쇄 상승을 막아야 합니다.'},
+    {id:'activity',label:'내수 급랭 위험',text:s=>'긴축으로 소비와 설비투자가 얼어붙을 수 있습니다.'},
+    {id:'markets',label:'차주 이자 부담',text:s=>'대출금리가 '+s.loan.toFixed(2)+'%입니다. 취약 가구의 상환 부담이 큽니다.'}
    ]
   }
  },
@@ -39,11 +39,11 @@ export const startScenarios={
   state:{month:0,rate:2.75,fed:3.50,inflation:1.4,growth:0.8,fx:1410,stress:30,unemployment:3.8,debt:2.2,housing:-0.5,loan:4.25,oil:68,consumption:0.9,investment:0.9,debtStock:100,imbalance:34,expectations:1.6,capacity:1.8,gaps:[.25,.25,.25]},
   market:{...openingMarket,expected:2.50,yield:2.55},
   inauguralQ3:{
-   question:'총재님, 물가는 안정됐지만 소비와 설비투자가 동시에 얼어붙으며 경기 침체 우려가 팽배합니다. 지금 경제에서 가장 우려하시는 부분은 무엇입니까?',
+   question:'소비와 설비투자가 모두 줄고 있습니다. 무엇이 걱정입니까?',
    choices:[
-    {id:'activity',label:'내수 침체 장기화',text:s=>'실질 GDP 성장률 전망이 0.9%로 떨어지고 GDP갭률도 마이너스가 심화되고 있습니다. 소비와 투자의 동반 위축이 고착화되는 것을 가장 경계합니다.'},
-    {id:'prices',label:'디플레이션 압력',text:s=>'소비자물가 상승률이 '+s.inflation.toFixed(2)+'%로 목표인 2%를 밑돌고 있습니다. 저물가-저성장의 덫에 빠지지 않도록 유의해야 합니다.'},
-    {id:'markets',label:'고용 악화와 실업',text:s=>'실업률이 '+s.unemployment.toFixed(2)+'%로 올라서고 있습니다. 일자리 위축이 가계 소득 감소로 이어지는 악순환을 차단해야 합니다.'}
+    {id:'activity',label:'내수 침체 장기화',text:s=>'성장 전망이 0.9%입니다. 소비와 투자 부진이 길어질까 걱정입니다.'},
+    {id:'prices',label:'디플레이션 압력',text:s=>'물가상승률이 '+s.inflation.toFixed(2)+'%로 목표인 2%를 밑돕니다. 저물가와 저성장이 굳어질 수 있습니다.'},
+    {id:'markets',label:'고용 악화와 실업',text:s=>'실업률이 '+s.unemployment.toFixed(2)+'%입니다. 일자리가 줄면 가계 소득도 줄어듭니다.'}
    ]
   }
  },
@@ -56,11 +56,11 @@ export const startScenarios={
   state:{month:0,rate:3,fed:4.25,inflation:3.3,growth:1.5,fx:1530,stress:42,unemployment:3.2,debt:4.0,housing:1.5,loan:4.75,oil:86,consumption:1.4,investment:1.6,debtStock:100,imbalance:40,expectations:2.9,capacity:1.9,gaps:[.5,.5,.5]},
   market:{...openingMarket,expected:3.15,yield:3.22},
   inauguralQ3:{
-   question:'총재님, 원화값이 급격히 떨어지면서 물가 불안도 커지고 있는데요. 지금 한국 경제에서 가장 걱정하시는 부분은 무엇입니까?',
+   question:'원화값 급락의 가장 큰 위험은 무엇입니까?',
    choices:[
-    {id:'markets',label:'외환시장 변동성',text:s=>'원/달러 환율이 '+Math.round(s.fx)+'원대까지 치솟았습니다. 외환시장의 쏠림 현상과 대외 신인도 악영향을 면밀히 주시하고 있습니다.'},
-    {id:'prices',label:'수입물가 전이',text:s=>'환율 상승으로 원유와 원자재 수입단가가 급등해 국내 소비자물가로 전이되는 2차 파급효과를 크게 우려합니다.'},
-    {id:'activity',label:'기업 조달비용 상승',text:s=>'외화 차입 여건 악화와 금융위험 '+Math.round(s.stress)+'점이 기업들의 자금 조달에 부담을 주는 상황입니다.'}
+    {id:'markets',label:'외환시장 변동성',text:s=>'달러당 '+Math.round(s.fx)+'원입니다. 달러 매수 쏠림과 대외 신뢰 하락을 경계합니다.'},
+    {id:'prices',label:'수입물가 전이',text:s=>'원유와 원자재 수입 비용이 오르면 소비자물가도 뜁니다.'},
+    {id:'activity',label:'기업 조달비용 상승',text:s=>'금융위험이 '+Math.round(s.stress)+'점입니다. 기업이 외화를 빌리기 어려워집니다.'}
    ]
   }
  },
@@ -73,11 +73,11 @@ export const startScenarios={
   state:{month:0,rate:3,fed:3.88,inflation:2.4,growth:1.9,fx:1430,stress:48,unemployment:3.0,debt:7.2,housing:4.5,loan:4.65,oil:75,consumption:2.1,investment:2.0,debtStock:108,imbalance:58,expectations:2.4,capacity:1.9,gaps:[.5,.5,.5]},
   market:{...openingMarket,expected:3.10,yield:3.15},
   inauguralQ3:{
-   question:'총재님, 가계대출 증가율이 7%를 넘고 부동산 과열 경고가 잇따르고 있습니다. 금융안정 측면에서 가장 경계하시는 것은 무엇입니까?',
+   question:'가계대출 증가율이 7%를 넘었습니다. 무엇을 경계합니까?',
    choices:[
-    {id:'markets',label:'금융불균형 누적',text:s=>'가계신용 증가율이 연율 '+s.debt.toFixed(2)+'%, 부채·주택 과열 지수가 '+Math.round(s.imbalance)+'점에 달합니다. 자산 가격 거품과 부채 누증을 선제적으로 억제해야 합니다.'},
-    {id:'activity',label:'원리금 상환 부담',text:s=>'누적된 가계부채가 향후 금리 변동 시 소비 위축과 금융기관 건전성 악화로 이어질 잠재적 뇌관이 되고 있습니다.'},
-    {id:'prices',label:'자산발 유동성 압력',text:s=>'시장에 풀린 풍부한 유동성이 부동산 등 자산시장으로 쏠리며 물가 안정 기반을 위협하는 상황을 경계합니다.'}
+    {id:'markets',label:'금융불균형 누적',text:s=>'가계신용 증가율은 연 '+s.debt.toFixed(2)+'%, 과열 지수는 '+Math.round(s.imbalance)+'점입니다. 빚을 내 집을 사는 열기를 식혀야 합니다.'},
+    {id:'activity',label:'원리금 상환 부담',text:s=>'금리가 오르면 빚을 갚느라 소비가 줄고 은행 부실도 늘 수 있습니다.'},
+    {id:'prices',label:'자산발 유동성 압력',text:s=>'돈이 부동산에 쏠리면 물가 안정도 위태롭습니다.'}
    ]
   }
  },
@@ -90,11 +90,11 @@ export const startScenarios={
   state:{month:0,rate:3,fed:3.88,inflation:2.6,growth:2.6,fx:1400,stress:28,unemployment:3.3,debt:4.2,housing:1.8,loan:4.60,oil:73,consumption:1.1,investment:3.4,debtStock:100,imbalance:39,expectations:2.4,capacity:2.1,gaps:[.5,.5,.5]},
   market:{...openingMarket,expected:2.95,yield:3.00},
   inauguralQ3:{
-   question:'총재님, 반도체 등 수출은 사상 최대 호황이지만 골목상권과 내수는 꽁꽁 얼어붙어 양극화가 극심합니다. 이 엇갈린 신호 속에서 무엇을 가장 걱정하십니까?',
+   question:'반도체 수출은 호황인데 내수는 부진합니다. 무엇이 걱정입니까?',
    choices:[
-    {id:'activity',label:'내수·소비 양극화',text:s=>'설비투자는 호황이지만 민간소비는 크게 위축되어 있습니다. 수출 온기가 내수로 퍼지지 않는 괴리를 가장 걱정합니다.'},
-    {id:'prices',label:'착시로 인한 실기',text:s=>'외형 성장률 전망 2.6%라는 착시에 가려져 체감 경기와 서민 생활의 고통을 놓치는 정책적 실수를 경계합니다.'},
-    {id:'markets',label:'단일 품목 의존성',text:s=>'반도체 단일 사이클에 경제가 좌우되는 만큼, 호황 이후 닥쳐올 수 있는 대외 충격에 대비한 정책 여력을 비축해야 합니다.'}
+    {id:'activity',label:'내수·소비 양극화',text:s=>'수출과 설비투자 호황이 소비로 이어지지 않습니다.'},
+    {id:'prices',label:'착시로 인한 실기',text:s=>'성장 전망 2.6%에 가려진 서민의 어려움을 놓칠 수 있습니다.'},
+    {id:'markets',label:'단일 품목 의존성',text:s=>'반도체 경기가 꺾일 때 쓸 정책 여력을 남겨야 합니다.'}
    ]
   }
  }
