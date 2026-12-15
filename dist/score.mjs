@@ -306,6 +306,7 @@ export const gameAudio = (() => {
         case 'news': hit('paper', .84, .09); chime(['A4', 'E5'], .16); break;
         case 'start': hit('key', .9, .16); chime(['D4', 'A4', 'E5'], .11); break;
         case 'success': chime(['F4', 'A4', 'C5', 'F5'], .115); break;
+        case 'call': chime(['A4','E5','A4','E5'],.16); break;
         case 'alert': hit('stamp', .71, .21); chime(['E4', 'D4'], .19); break;
       }
     }

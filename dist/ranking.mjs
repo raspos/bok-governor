@@ -1,6 +1,6 @@
 // Configure the full HTTPS route after the independent ranking API is live.
 // A blank route leaves existing, offline and iOS games completely local.
-const rankingEndpoint='';
+const rankingEndpoint='https://bok-governor-ranking.onrender.com/v1/daily';
 const rankingEnabled=rankingEndpoint.startsWith('https://')&&globalThis.location?.origin==='https://governor.databrew.co.kr';
 export const rankingDate=()=>rankingEnabled?new Date(Date.now()+9*3600000).toISOString().slice(0,10):undefined;
 

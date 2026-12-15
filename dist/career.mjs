@@ -38,7 +38,7 @@ export function dailyChallenge(day=rankingDate()??new Date()){
 }
 
 const careerMedals=[
- ['term','첫 임기','금통위 8회 완료',()=>true],
+ ['term','첫 임기','금리 결정 8회 완료',()=>true],
  ['turn','결정적인 한 표','설득으로 표결 뒤집기',r=>r.decisive>0],
  ['target','약속을 지킨 총재','수치 목표 6회 달성',r=>r.goals>=6],
  ['forecast','정확한 시선','물가 전망 5회 적중',r=>r.correct===5],
@@ -75,10 +75,22 @@ const careerFinales=[
 ];
 const careerScenes=[...careerSecrets,...careerFinales];
 export function careerEnding(g,r=careerSummary(g)){
- const secret=careerSecrets.find(scene=>scene.id===r.scenario);
- const won=secret.met(g.state,r);
- const scene=won?secret:careerFinales.find(scene=>scene.met(g.state));
- return {id:scene.id,title:scene.title,story:scene.story,icon:scene.icon,secret:won,hint:secret.hint};
+ const secret=careerSecrets.find(scene=>scene.id===r.scenario)??careerSecrets[0];
+ // Grade the figures visible to the player, including boundary values.
+ const rounded=key=>Number(g.state[key]?.toFixed(2));
+ const s={inflation:rounded('inflation'),growth:rounded('growth'),fx:Math.round(g.state.fx),
+  stress:rounded('stress'),debt:rounded('debt'),consumption:rounded('consumption')};
+ const won=secret.met(s,r);
+ const scene=won?secret:careerFinales.find(scene=>scene.met(s));
+ const actual={
+  standard:`물가 ${s.inflation}% · 성장률 ${s.growth}%`,
+  inflation:`인상 ${r.hikes}회 · 물가 ${s.inflation}%`,
+  stagnation:`인하 ${r.cuts}회 · 성장률 ${s.growth}%`,
+  fx:`환율 ${s.fx.toLocaleString('ko-KR')}원 · 금융위험 ${s.stress}`,
+  debt:`가계신용 증가율 ${s.debt}% · 금융위험 ${s.stress}`,
+  chips:`성장률 ${s.growth}% · 소비 증가율 ${s.consumption}%`,
+ }[secret.id];
+ return {id:scene.id,title:scene.title,story:scene.story,icon:scene.icon,secret:won,hint:secret.hint,actual};
 }
 
 export function careerSummary(g){
@@ -196,7 +208,7 @@ function careerSceneBanner(g,r){
  return `<details class="cr-scene${scene.secret?' cr-rare':''}">
   <summary>${careerIcon(scene.icon)}<span><small>${scene.secret?'숨은 엔딩':'엔딩'}</small><strong>${scene.title}</strong></span>
    <span class="cr-story">${scene.story}</span></summary>
-  <p>${scene.secret?'달성 조건':'숨은 엔딩 힌트'} · ${scene.hint}</p>
+  <p>${scene.secret?'달성 조건':'숨은 엔딩 힌트'} · ${scene.hint}<br>연말 · ${scene.actual}</p>
  </details>`;
 }
 export function careerResult(g){

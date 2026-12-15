@@ -82,7 +82,7 @@ export function settingsSheet(){
  (nativeGame()?pref('haptic','진동 피드백'):'')+
  toggle('motion','동작 줄이기',document.documentElement.classList.contains('reduce-motion'))+
  (analytics?'<button type="button" class="traffic-settings" data-action="traffic-settings">이용 통계 설정</button>':'')+
- '<details class="policy-info"><summary>개인정보 처리방침</summary><p>한은 총재 · DATABREW</p><p>진행 상황과 임기 기록, 설정은 이 기기에만 저장됩니다. '+privacy+'</p><p>임기 기록은 기록실에서 지울 수 있습니다. 앱을 삭제하거나 브라우저의 사이트 데이터를 지우면 해당 저장 내역도 삭제됩니다.</p><p>직접 공유를 선택할 때만 게임 결과를 선택한 앱으로 전달합니다. 이후 처리는 해당 서비스의 방침을 따릅니다.</p><p>이 게임은 가상 시뮬레이션으로, 한국은행의 공식 앱이 아닙니다.</p></details>';
+ '<details class="policy-info"><summary>개인정보 처리방침</summary><p>한은 총재 · DATABREW</p><p>진행 상황과 임기 기록, 설정은 이 기기에 저장됩니다. '+(onSite?'전국 순위 등록에 동의하면 도전 선택 기록과 하루 단위 무작위 번호를 싱가포르의 Render 서버로 보냅니다. 검증 후 번호의 해시와 최고점만 한국 시각 자정까지 보관하며 점수별 인원만 공개합니다. ':'')+privacy+'</p><p>임기 기록은 기록실에서 지울 수 있습니다. 앱을 삭제하거나 브라우저의 사이트 데이터를 지우면 해당 저장 내역도 삭제됩니다.</p><p>직접 공유를 선택할 때만 게임 결과를 선택한 앱으로 전달합니다. 이후 처리는 해당 서비스의 방침을 따릅니다.</p><p>이 게임은 가상 시뮬레이션으로, 한국은행의 공식 앱이 아닙니다.</p></details>';
 }
 export function lobbyScreen(saved){
  const bigButton=(id,icon,title,primary=false)=>'<button class="menu-key '+(primary?'gold-key':'ink-key')+'" data-action="'+id+'">'+glyph(icon)+'<span>'+title+'</span>'+glyph('arrow')+'</button>';
@@ -95,7 +95,7 @@ export function lobbyScreen(saved){
  '<p>금리는 당신이 결정한다.</p>'+
  '<div class="title-actions">'+
  (hasSave?bigButton('resume-term','resume',saved.phase==='end'?'결산 다시 보기':'이어하기 <small>'+(saved.daily?'오늘의 도전 · ':'')+'제'+(saved.turn+1)+'차</small>',true):'')+
- bigButton('new-term','play','새 게임',!hasSave)+bigButton('daily','calendar','오늘의 도전')+
+ bigButton('quick-start','play','빠른 임기',!hasSave)+'<div class="other-modes">'+bigButton('new-term','bank','정규 임기')+bigButton('daily','calendar','오늘의 도전')+'</div>'+
  '<div class="menu-links"><button data-view="model">'+glyph('book')+'게임 방법</button><span></span><button data-action="career">'+glyph('trophy')+'기록실</button></div></div></div>'+
  '</section>';
 }

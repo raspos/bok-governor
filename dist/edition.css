@@ -1,5 +1,5 @@
 /* 한은 총재 · 타이틀과 공통 컨트롤 */
-:root{--champagne:#f6d499;--dark-ink:#09111e;--bleed-x:max(env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));color-scheme:light}
+:root{--governor-landscape:url('./governor.webp');--champagne:#f6d499;--dark-ink:#09111e;--bleed-x:max(env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));color-scheme:light}
 body{background:var(--dark-ink);word-break:keep-all;overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
 html:has(dialog[open]){overflow:hidden}
 button,summary,label{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
@@ -13,7 +13,7 @@ button .glyph,.glyph{display:inline-block;width:1.3em;height:1.3em;vertical-alig
 #main:has(.premiere){padding:0;margin:0;max-width:unset}
 .premiere{
  --edge:clamp(24px,3.5vw,70px);--head:clamp(20px,4.3svh,48px);
- --art:url('./governor.webp');
+ --art:var(--governor-landscape);
  display:flex;position:relative;align-items:center;justify-content:flex-start;isolation:isolate;
  min-height:100svh;min-height:100dvh;overflow:hidden;
  background:linear-gradient(90deg,#040d1d9e 0%,#04102470 28%,#08122200 54%),linear-gradient(0deg,#030811b8,transparent 17%),var(--art) center/cover no-repeat;

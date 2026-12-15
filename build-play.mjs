@@ -9,7 +9,7 @@ const artwork=[...new Set(Array.from(css.matchAll(/url\(['"]?\.\/([\w.-]+)/g),m=
 const assets=await Promise.all(artwork.map(name=>read(name)));
 const mime={woff2:'font/woff2',jpeg:'image/jpeg',jpg:'image/jpeg',png:'image/png',webp:'image/webp'};
 const styles=artwork.reduce((source,name,i)=>source.replaceAll('./'+name,'data:'+mime[name.split('.').at(-1)]+';base64,'+assets[i].toString('base64')),css);
-const modules=await Promise.all(['schedule','economy','goals','abilities','dots','scenarios','politics','committee','watch','press','inaugural','newspaper','game','verdict','score','career','lobby','ui'].map(name=>read(name+'.mjs','utf8')));
+const modules=await Promise.all(['schedule','economy','goals','abilities','dots','scenarios','politics','committee','watch','press','inaugural','newspaper','game','verdict','score','ranking','career','lobby','quick','share','ui'].map(name=>read(name+'.mjs','utf8')));
 const js=modules.map(source=>source.replace(/^import .*;\r?\n/gm,'').replace(/^export /gm,'')).join('\n');
 new Script(js);
 const page=html.replace(/<link rel="stylesheet" href="\.\/[\w.-]+">\s*/g,'')
